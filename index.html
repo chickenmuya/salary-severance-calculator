@@ -642,10 +642,10 @@ var CM_TAX10M=[1507400,1431570,1200840,1170840,1140840,1110840,1080840,1050840,1
     var pRate = (year === 2027) ? 0.05 : 0.0475;
     var ltcRate = (year === 2027) ? (0.9994 / 7.19) : (0.9448 / 7.19);
     var pBase = Math.min(Math.max(taxable, PENSION_MIN), PENSION_MAX);
-    var pension = Math.floor(pBase * pRate / 10) * 10;
-    var health = Math.floor(taxable * 0.03595);
-    var ltc = Math.floor(health * ltcRate / 10) * 10;
-    var employ = Math.floor(taxable * 0.009 / 10) * 10;
+    var pension = Math.floor(pBase * (year === 2027 ? 500 : 475) / 10000 / 10) * 10;
+    var health = Math.floor(taxable * 3595 / 100000);
+    var ltc = Math.floor(health * (year === 2027 ? 9994 : 9448) / 71900 / 10) * 10;
+    var employ = Math.floor(taxable * 9 / 10000) * 10;
     return {
       pension: pension, health: health, ltc: ltc, employ: employ,
       total: pension + health + ltc + employ, ltcRate: ltcRate, pensionBase: pBase
@@ -692,13 +692,13 @@ var CM_TAX10M=[1507400,1431570,1200840,1170840,1140840,1110840,1080840,1050840,1
       if (cb) cb();
     });
   }
-  function rowHTML(name, formula, amount, pill, cls) {
+  function rowHTML(name, formula, amount, pill, cls, unit) {
     var p = "";
     if (pill) p = '<span class="pill ' + pill.cls + '">' + pill.text + "</span>";
     return '<div class="row' + (amount === 0 ? " zero" : "") + (cls ? " " + cls : "") + '">' +
       '<div class="rmain"><span class="nm">' + name + p + "</span>" +
       '<span class="fx">' + formula + "</span></div>" +
-      '<span class="am">' + won(amount) + "<em>원</em></span></div>";
+      '<span class="am">' + won(amount) + "<em>" + (unit || "원") + "</em></span></div>";
   }
 
   var CURTAB = "salary";
@@ -835,8 +835,8 @@ var CM_TAX10M=[1507400,1431570,1200840,1170840,1140840,1110840,1080840,1050840,1
     $("sevShort").hidden = eligible;
 
     var det = "";
-    det += rowHTML("재직일수", $("hireDate").value.replace(/-/g, ".") + " ~ " + $("leaveDate").value.replace(/-/g, ".") + " (퇴사일 포함)", days);
-    det += rowHTML("3개월 기간", "퇴사일 직전 3개월", days3);
+    det += rowHTML("재직일수", $("hireDate").value.replace(/-/g, ".") + " ~ " + $("leaveDate").value.replace(/-/g, ".") + " (퇴사일 포함)", days, null, null, "일");
+    det += rowHTML("3개월 기간", "퇴사일 직전 3개월", days3, null, null, "일");
     det += rowHTML("1일 평균임금", "(" + won(pay3) + " + " + won(bonusPart) + " + " + won(allowPart) + ") ÷ " + won(days3) + "일", avg);
     det += rowHTML("퇴직금", "1일 평균임금 × 30 × " + won(days) + "/365", pay);
     $("sevDetail").innerHTML = det;
