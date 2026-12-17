@@ -887,8 +887,8 @@ var CM_TAX10M=[1507400,1431570,1200840,1170840,1140840,1110840,1080840,1050840,1
     var html = "";
     html += rowHTML("1일 평균임금", "퇴직 전 월급 " + won(pay) + "원 × 3 ÷ 92일", baseDay);
     html += rowHTML("평균임금의 60%", won(baseDay) + "원 × 60%", sixty);
-    html += rowHTML("2026년 하한액" + (U.year === 2026 ? "" : " (참고)"), "최저임금 " + (U.year === 2027 ? "10,700" : "10,320") + "원 × 80% × 8시간", b.low);
-    html += rowHTML("상한액", U.year === 2027 ? "2027년 미확정 (2026년 68,100원)" : "임금일액 113,500원 × 60%", U.year === 2027 ? b.highRef : b.high);
+    html += rowHTML((U.year === 2027 ? "2027년" : "2026년") + " 하한액", "최저임금 " + (U.year === 2027 ? "10,700" : "10,320") + "원 × 80% × 8시간", b.low);
+    html += rowHTML(U.year === 2027 ? "2026년 상한액" : "상한액", U.year === 2027 ? "2027년 상한액은 시행령 개정으로 확정 예정" : "임금일액 113,500원 × 60%", U.year === 2027 ? b.highRef : b.high);
     html += rowHTML("1일 구직급여", "60%에 하한·상한을 적용한 금액", day, { text: applied + " 적용", cls: applied === "60%" ? "ok" : "warn" }, "tot");
     $("uRows").innerHTML = html;
     $("uCeilNote").hidden = (U.year !== 2027) || sixty <= b.low;
