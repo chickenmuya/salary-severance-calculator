@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<!-- Google tag (gtag.js) · 방문자 통계 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6SFDD7QLC7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-6SFDD7QLC7');
+</script>
+<script>
+/* 가벼운 클릭 이벤트 추적: gtag가 없으면 조용히 넘어간다. */
+(function(){
+  function track(name, params){
+    try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch (e) {}
+  }
+  window.cmTrack = track;
+  document.addEventListener('click', function(ev){
+    var t = ev.target;
+    var a = t && t.closest ? t.closest('a[href]') : null;
+    if (a) {
+      var href = a.getAttribute('href') || '';
+      var label = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+      if (href.indexOf('ctee.kr') !== -1) { track('store_click', {store: 'ctee', link_url: href, link_text: label}); return; }
+      if (href.indexOf('kmong.com') !== -1) { track('store_click', {store: 'kmong', link_url: href, link_text: label}); return; }
+      var cmTools = ['shift-pay-calculator','shift-calendar-generator','rent-tax-refund-calculator','jeonse-wolse-calculator','qr-card-generator','salary-severance-calculator'];
+      for (var ti = 0; ti < cmTools.length; ti++) { if (href.indexOf(cmTools[ti]) !== -1) { track('tool_switch', {to_tool: cmTools[ti]}); return; } }
+    }
+    var b = t && t.closest ? t.closest('button') : null;
+    if (b) {
+      if (b.hasAttribute('data-tab')) { track('tab_switch', {tab: b.getAttribute('data-tab')}); return; }
+      if (b.hasAttribute('data-fill')) { track('preset_click', {preset: b.getAttribute('data-fill'), tab: CURTAB}); return; }
+      if (b.id === 'copySalary') { track('copy_result', {tab: CURTAB}); return; }
+    }
+  }, true);
+})();
+</script>
+<title>2026·2027 연봉 실수령액 계산기 | 퇴직금·실업급여까지 한 번에 (무료)</title>
+<meta name="description" content="연봉이나 월급을 넣으면 2026·2027년 4대보험과 근로소득 간이세액표로 세후 실수령액이 바로 나옵니다. 퇴직금(평균임금·재직일수)과 실업급여(구직급여 일액 66,048원·소정급여일수 120~270일)까지 한 화면에서 계산하세요. 설치·회원가입 없이 무료." />
+<meta name="author" content="치킨무야" />
+<meta name="theme-color" content="#3182f6" />
+<link rel="canonical" href="https://chickenmuya.github.io/salary-severance-calculator/" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://chickenmuya.github.io/salary-severance-calculator/" />
+<meta property="og:image" content="https://chickenmuya.github.io/salary-severance-calculator/og-image.png" />
+<meta property="og:image:alt" content="연봉 실수령액·퇴직금·실업급여 통합 계산기 화면" />
+<meta property="og:site_name" content="치킨무야 무료 웹툴" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:title" content="연봉 실수령액·퇴직금·실업급여 통합 계산기 (2026·2027)" />
+<meta property="og:description" content="세전 연봉에서 세후 실수령액, 퇴직금, 실업급여까지 한 번에. 2026·2027년 4대보험 요율과 근로소득 간이세액표 반영. 무료." />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://chickenmuya.github.io/salary-severance-calculator/og-image.png" />
+<meta name="twitter:title" content="연봉 실수령액·퇴직금·실업급여 통합 계산기" />
+<meta name="twitter:description" content="연봉 실수령액, 퇴직금 평균임금, 실업급여 구직급여 일액까지. 2026·2027년 기준 무료 계산기." />
+<meta name="naver-site-verification" content="75287276ebf66b00e48cf706e7d29b61a7287a81" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"연봉 실수령액·퇴직금·실업급여 통합 계산기","url":"https://chickenmuya.github.io/salary-severance-calculator/","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"ko","description":"2026·2027년 4대보험 요율과 근로소득 간이세액표로 연봉 실수령액을 계산하고, 퇴직금(평균임금)과 실업급여(구직급여)까지 함께 계산하는 무료 도구.","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@type":"Organization","name":"치킨무야 무료 웹툴","url":"https://chickenmuya.github.io/"},"isPartOf":{"@type":"WebSite","name":"치킨무야 무료 웹툴","url":"https://chickenmuya.github.io/"}}
+</script>
+<style>
+  :root{
+    --bg:#f2f4f6; --card:#fff; --ink:#191f28; --ink2:#333d4b; --sub:#6b7684; --sub2:#8b95a1;
+    --line:#e5e8eb; --line2:#f2f4f6; --blue:#3182f6; --blue2:#1b64da; --weak:#e8f3ff;
+    --green:#0f9960; --greenbg:#e7f7ef; --red:#e5484d; --redbg:#fdecec; --amber:#8a5a00; --amberbg:#fff4d6;
+    --r:20px; --shadow:0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(25,31,40,.06);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",sans-serif;
+    -webkit-font-smoothing:antialiased}
+  a{color:inherit}
+
+  .cmtop{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .cmtop-in{max-width:1120px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:12px;justify-content:space-between}
+  .cmtop-brand{display:flex;align-items:center;gap:7px;font-weight:800;font-size:14px;letter-spacing:-.02em;white-space:nowrap;color:var(--ink);text-decoration:none}
+  .cmtop-brand i{width:9px;height:9px;border-radius:50%;background:var(--blue);display:inline-block}
+  .cmtop-brand span{font-weight:600;color:var(--sub2);font-size:12.5px}
+  .cmtop-nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+  .cmtop-nav::-webkit-scrollbar{display:none}
+  .cmtop-nav a{white-space:nowrap;font-size:12.5px;color:var(--sub);text-decoration:none;padding:6px 10px;border-radius:999px;background:var(--line2)}
+  .cmtop-nav a:hover{background:var(--weak);color:var(--blue2)}
+
+  .hero{background:radial-gradient(130% 130% at 12% 0%, #dbeaff 0%, #eaf2fb 46%, #f2f4f6 100%);padding:40px 18px 34px}
+  .hero-inner{max-width:1120px;margin:0 auto}
+  .badge{display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--blue2);font-size:12px;font-weight:800;padding:6px 11px;border-radius:999px;border:1px solid #d7e7fb}
+  .badge i{width:7px;height:7px;border-radius:50%;background:var(--blue);display:inline-block}
+  h1{font-size:29px;line-height:1.3;letter-spacing:-.045em;font-weight:900;margin:14px 0 10px;max-width:720px}
+  h1 em{font-style:normal;color:var(--blue2)}
+  .lede{font-size:14.5px;color:var(--ink2);line-height:1.65;margin:0;max-width:660px}
+  .hero-stats{display:flex;flex-wrap:wrap;gap:6px;margin-top:15px}
+  .hero-stats span{font-size:11.5px;font-weight:700;color:var(--blue2);background:#fff;border:1px solid #d7e7fb;border-radius:999px;padding:6px 10px}
+
+  .wrap{max-width:1120px;margin:0 auto;padding:0 18px 60px}
+
+  .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:6px;margin:-18px 0 16px;box-shadow:var(--shadow);position:relative;z-index:5}
+  .tabs button{border:0;background:transparent;border-radius:11px;padding:12px 6px;font-size:13px;font-weight:800;letter-spacing:-.02em;color:var(--sub);cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:6px;min-width:0}
+  .tabs button .num{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--line2);color:var(--sub2);font-size:10.5px;flex:none}
+  .tabs button[aria-selected="true"]{background:var(--blue);color:#fff;box-shadow:0 4px 12px rgba(49,130,246,.24)}
+  .tabs button[aria-selected="true"] .num{background:rgba(255,255,255,.22);color:#fff}
+
+  .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 16px;box-shadow:var(--shadow)}
+  .card h2{font-size:15px;font-weight:900;letter-spacing:-.03em;margin:0 0 3px}
+  .card h2 span{font-size:11.5px;font-weight:700;color:var(--sub2);margin-left:6px}
+  .card .hdesc{margin:0 0 14px;font-size:11.5px;color:var(--sub2);line-height:1.6}
+
+  .field{margin-bottom:13px}
+  .field > label,.field > .flabel{display:block;font-size:12px;font-weight:800;color:var(--ink2);margin-bottom:6px;letter-spacing:-.01em}
+  .field .hint{font-size:10.5px;color:var(--sub2);margin-top:5px;line-height:1.55}
+  .inp{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;background:#fafbfc;padding:0 12px;transition:.15s}
+  .inp:focus-within{border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(49,130,246,.1)}
+  .inp input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:16px;font-weight:800;letter-spacing:-.02em;color:var(--ink);padding:11px 8px 11px 0;outline:none;text-align:right;font-variant-numeric:tabular-nums}
+  .inp input[type="date"]{text-align:left;font-size:14px;padding-left:0}
+  .inp .unit{font-size:12px;font-weight:700;color:var(--sub2);flex:none;padding-right:2px}
+  select.inp{width:100%;font:inherit;font-size:14px;font-weight:800;padding:11px 12px;color:var(--ink);appearance:none;
+    background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238b95a1' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 13px center}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chips button{border:1px solid var(--line);background:#fafbfc;color:var(--sub);font:inherit;font-size:11.5px;font-weight:800;padding:8px 11px;border-radius:999px;cursor:pointer;letter-spacing:-.01em}
+  .chips button[aria-pressed="true"]{background:var(--weak);border-color:#c6defc;color:var(--blue2)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
+  .res{background:linear-gradient(180deg,#f7fbff 0%,#fff 60%);border:1px solid #dbe9fb}
+  .big{margin:2px 0 0}
+  .big .lb{font-size:11.5px;font-weight:800;color:var(--blue2);letter-spacing:-.01em}
+  .big .val{font-size:34px;font-weight:900;letter-spacing:-.05em;line-height:1.15;margin-top:2px;font-variant-numeric:tabular-nums}
+  .big .val small{font-size:17px;font-weight:800;color:var(--sub);margin-left:2px;letter-spacing:0}
+  .big .sub{font-size:11.5px;color:var(--sub);margin-top:5px;line-height:1.6}
+
+  .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:14px 0 4px}
+  .tile{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 9px;min-width:0}
+  .tile span{display:block;font-size:10.5px;font-weight:700;color:var(--sub2);letter-spacing:-.01em}
+  .tile b{display:block;margin-top:3px;font-size:13px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;word-break:keep-all}
+  .tile b.neg{color:var(--red)}
+  .tile b.pos{color:var(--green)}
+
+  .rows{margin:12px 0 0;border-top:1px solid var(--line2)}
+  .row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line2)}
+  .row .rmain{min-width:0}
+  .row .nm{display:block;font-size:12.5px;font-weight:800;letter-spacing:-.01em}
+  .row .fx{display:block;font-size:10.5px;color:var(--sub2);margin-top:2px;line-height:1.5;word-break:keep-all}
+  .row .am{font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink2)}
+  .row .am em{font-style:normal;font-size:10.5px;font-weight:700;color:var(--sub2);margin-left:1px}
+  .row.tot{border-bottom:0;border-top:2px solid var(--line);margin-top:2px;padding-top:11px}
+  .row.tot .nm{font-size:13px}
+  .row.tot .am{font-size:15px;color:var(--ink)}
+  .row.zero{opacity:.5}
+
+  .pill{display:inline-block;margin-left:5px;font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:999px;vertical-align:1px}
+  .pill.ok{background:var(--greenbg);color:var(--green)}
+  .pill.off{background:var(--line2);color:var(--sub2)}
+  .pill.warn{background:var(--amberbg);color:var(--amber)}
+
+  .warnbox{margin-top:12px;padding:11px 12px;border-radius:12px;font-size:11.5px;line-height:1.6;font-weight:700}
+  .warnbox.bad{background:var(--redbg);color:var(--red)}
+  .warnbox.info{background:var(--weak);color:var(--blue2)}
+  .warnbox.amber{background:var(--amberbg);color:var(--amber)}
+  .warnbox[hidden]{display:none}
+
+  .cmp{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 14px;box-shadow:var(--shadow)}
+  .cmp h3{font-size:13.5px;font-weight:900;letter-spacing:-.02em;margin:0 0 3px}
+  .cmp p.desc{margin:0 0 11px;font-size:11px;color:var(--sub2);line-height:1.6}
+  .tbl{width:100%;border-collapse:collapse;font-size:11.5px}
+  .tbl th,.tbl td{padding:8px 6px;text-align:right;font-variant-numeric:tabular-nums;border-bottom:1px solid var(--line2);white-space:nowrap}
+  .tbl th{font-weight:800;color:var(--sub2);font-size:10.5px;background:#fafbfc}
+  .tbl td:first-child,.tbl th:first-child{text-align:left}
+  .tbl tbody tr.hl td{background:var(--weak);font-weight:800;color:var(--blue2)}
+  .tbl .minus{color:var(--red)}
+  .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -2px}
+
+  .cta{background:#20242b;color:#fff;border-radius:var(--r);padding:22px 18px;margin:16px 0 14px}
+  .cta .eyebrow{display:inline-block;font-size:10.5px;font-weight:800;color:#9dc0f6;background:rgba(49,130,246,.16);border:1px solid rgba(120,170,240,.28);padding:5px 9px;border-radius:999px}
+  .cta h3{font-size:16px;line-height:1.45;font-weight:800;margin:11px 0 14px;letter-spacing:-.03em}
+  .cta h3 em{font-style:normal;color:#8fbcff}
+  .cta .btn{display:block;text-align:center;text-decoration:none;font-weight:800;font-size:13px;border-radius:12px;padding:12px 14px;margin-top:8px}
+  .cta .btn.primary{background:var(--blue);color:#fff}
+  .cta .btn.ghost{background:rgba(255,255,255,.09);color:#fff;border:1px solid rgba(255,255,255,.2)}
+  .cta .link{display:inline-block;margin-top:12px;color:#a9c4f0;font-size:12px;font-weight:700;text-decoration:none;border-bottom:1px solid rgba(169,196,240,.35);padding-bottom:1px}
+  .cta-foot{margin:12px 0 0;font-size:10.5px;color:#8d97a8;line-height:1.6}
+
+  .basis{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px 18px;margin-bottom:14px;box-shadow:var(--shadow)}
+  .basis h2{font-size:14.5px;font-weight:900;letter-spacing:-.02em;margin:0 0 10px}
+  .basis ul{margin:0;padding-left:17px;font-size:11.5px;color:var(--sub);line-height:1.85}
+  .basis b{color:var(--ink2)}
+  .basis p{font-size:11.5px;color:var(--sub);line-height:1.75;margin:10px 0 0}
+
+  .cmtools{margin:26px 0 8px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px 18px 16px}
+  .cmtools h2{font-size:15px;font-weight:800;letter-spacing:-.02em;margin:0 0 4px;color:var(--ink)}
+  .cmtools h2 span{font-weight:600;font-size:11.5px;color:var(--sub2);margin-left:6px}
+  .cmtools-desc{margin:0 0 13px;font-size:11.5px;color:var(--sub2);line-height:1.6}
+  .cmtools ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
+  .cmtools li{min-width:0;display:flex}
+  .cmtools a,.cmtools .cur{display:block;width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fafbfc;text-decoration:none;color:var(--ink)}
+  .cmtools a:hover{border-color:#bcd7fd;background:#f5f9ff}
+  .cmtools b{display:block;font-size:12.5px;font-weight:800;letter-spacing:-.01em;margin-bottom:3px}
+  .cmtools small{display:block;font-size:11px;color:var(--sub2);line-height:1.5}
+  .cmtools .cur{background:var(--weak);border-color:#c6defc}
+  .cmtools .cur b{color:var(--blue2)}
+  .cmtools em{display:inline-block;margin-top:7px;font-style:normal;font-size:10px;font-weight:800;color:var(--blue2);background:#fff;border:1px solid #c6defc;padding:2px 7px;border-radius:999px}
+
+  .sign{display:flex;justify-content:space-between;gap:10px;font-size:10.5px;color:var(--sub2);padding:12px 2px 0}
+  footer{text-align:center;font-size:11.5px;color:var(--sub2);padding:26px 18px 40px}
+
+  @media (max-width:420px){
+    h1{font-size:25px}
+    .big .val{font-size:29px}
+    .tabs button{font-size:11.5px;padding:11px 4px;gap:4px}
+    .tabs button .num{display:none}
+    .tile b{font-size:12px}
+    .two{grid-template-columns:1fr}
+  }
+  @media (min-width:880px){
+    h1{font-size:36px}
+    .hero{padding:52px 18px 40px}
+    .tabs{margin-top:-20px}
+    .tabs button{font-size:14px;padding:14px 8px}
+    .grid{grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:16px}
+    .card{padding:22px 20px}
+    .big .val{font-size:40px}
+    .tiles{grid-template-columns:repeat(3,1fr)}
+    .cta{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:0 28px;align-items:center;padding:26px 28px}
+    .cta .eyebrow{grid-column:1;justify-self:start}
+    .cta h3{grid-column:1;margin:10px 0 4px;font-size:18.5px}
+    .cta-actions{grid-column:2;grid-row:1 / span 2}
+    .cta .link,.cta-foot{grid-column:1 / -1;margin-top:8px;justify-self:start}
+  }
+</style>
+</head>
+<body>
+
+<header class="cmtop">
+  <div class="cmtop-in">
+    <a class="cmtop-brand" href="https://chickenmuya.github.io/"><i></i>치킨무야 <span>무료 웹툴</span></a>
+    <nav class="cmtop-nav" aria-label="다른 무료 도구">
+      <a href="https://chickenmuya.github.io/shift-pay-calculator/">수당 계산</a>
+      <a href="https://chickenmuya.github.io/shift-calendar-generator/">교대근무표</a>
+      <a href="https://chickenmuya.github.io/rent-tax-refund-calculator/">연말정산</a>
+      <a href="https://chickenmuya.github.io/jeonse-wolse-calculator/">전월세</a>
+      <a href="https://chickenmuya.github.io/qr-card-generator/">QR 카드</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <span class="badge"><i></i>치킨무야 무료 웹툴 · 6호</span>
+    <h1>연봉 실수령액부터 <em>퇴직금·실업급여</em>까지<br />한 화면에서.</h1>
+    <p class="lede">연봉이나 월급을 넣으면 4대보험과 근로소득 간이세액표로 세후 실수령액이 나옵니다. 그 자리에서 퇴직금과 실업급여까지 이어서 계산해 보세요. 회원가입·설치 없이, 입력한 값은 서버로 보내지 않습니다.</p>
+    <div class="hero-stats">
+      <span>2026 · 2027년 요율 반영</span>
+      <span>간이세액표 원표 조회</span>
+      <span>퇴직금 · 구직급여 계산</span>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <nav class="tabs" role="tablist" aria-label="계산 종류">
+    <button type="button" role="tab" id="tab-salary" data-tab="salary" aria-selected="true" aria-controls="panel-salary"><span class="num">1</span>실수령액</button>
+    <button type="button" role="tab" id="tab-severance" data-tab="severance" aria-selected="false" aria-controls="panel-severance"><span class="num">2</span>퇴직금</button>
+    <button type="button" role="tab" id="tab-unemp" data-tab="unemp" aria-selected="false" aria-controls="panel-unemp"><span class="num">3</span>실업급여</button>
+  </nav>
+
+  <!-- ═══════════ 1. 실수령액 ═══════════ -->
+  <section class="panel" id="panel-salary" role="tabpanel" aria-labelledby="tab-salary">
+    <div class="grid">
+      <form class="card" id="salaryForm" onsubmit="return false">
+        <h2>연봉·월급 입력<span>세전 금액</span></h2>
+        <p class="hdesc">계약서에 적힌 세전 금액을 넣으세요. 퇴직금 포함 연봉이면 13으로 나눠 계산합니다.</p>
+
+        <div class="field">
+          <span class="flabel">입력 기준</span>
+          <div class="chips" id="modeChips" role="group" aria-label="입력 기준">
+            <button type="button" data-mode="annual" data-fill="mode-annual" aria-pressed="true">연봉</button>
+            <button type="button" data-mode="monthly" data-fill="mode-monthly" aria-pressed="false">월급</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="payInput" id="payLabel">연봉</label>
+          <div class="inp"><input id="payInput" type="text" inputmode="numeric" value="36,000,000" autocomplete="off" /><span class="unit" id="payUnit">원</span></div>
+          <p class="hint" id="payHint">연봉 3,600만 원 → 월 300만 원</p>
+        </div>
+
+        <div class="field" id="includeField">
+          <span class="flabel">퇴직금</span>
+          <div class="chips" id="inclChips" role="group" aria-label="퇴직금 포함 여부">
+            <button type="button" data-incl="0" data-fill="incl-excl" aria-pressed="true">별도</button>
+            <button type="button" data-incl="1" data-fill="incl-incl" aria-pressed="false">연봉에 포함 (÷13)</button>
+          </div>
+          <p class="hint">포함이면 연봉 ÷ 13으로 월급을 계산합니다.</p>
+        </div>
+
+        <div class="field">
+          <label for="nontaxInput">비과세액 <span style="font-weight:700;color:var(--sub2)">(월)</span></label>
+          <div class="inp"><input id="nontaxInput" type="text" inputmode="numeric" value="200,000" autocomplete="off" /><span class="unit">원</span></div>
+          <p class="hint">식대 등 비과세 수당. 4대보험·세금 모두에서 빠집니다. 없으면 0.</p>
+        </div>
+
+        <div class="two">
+          <div class="field">
+            <label for="familySel">부양가족 수</label>
+            <select class="inp" id="familySel">
+              <option value="1" selected>1명 (본인만)</option>
+              <option value="2">2명</option>
+              <option value="3">3명</option>
+              <option value="4">4명</option>
+              <option value="5">5명</option>
+              <option value="6">6명</option>
+              <option value="7">7명</option>
+              <option value="8">8명</option>
+              <option value="9">9명</option>
+              <option value="10">10명</option>
+              <option value="11">11명</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="childSel">8~20세 자녀</label>
+            <select class="inp" id="childSel">
+              <option value="0" selected>없음</option>
+              <option value="1">1명</option>
+              <option value="2">2명</option>
+              <option value="3">3명</option>
+              <option value="4">4명</option>
+              <option value="5">5명</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field" style="margin-bottom:0">
+          <span class="flabel">귀속 연도</span>
+          <div class="chips" id="yearChips" role="group" aria-label="귀속 연도">
+            <button type="button" data-year="2026" data-fill="year-2026" aria-pressed="true">2026년</button>
+            <button type="button" data-year="2027" data-fill="year-2027" aria-pressed="false">2027년</button>
+          </div>
+          <p class="hint">2027년은 국민연금 10%·장기요양 인상분이 반영됩니다.</p>
+        </div>
+      </form>
+
+      <div>
+        <section class="card res" aria-live="polite">
+          <h2>월 실수령액</h2>
+          <p class="hdesc" id="resYearNote">2026년 기준 · 부양가족 1명</p>
+          <div class="big">
+            <span class="lb">세후 월 실수령액</span>
+            <div class="val" id="netVal">0<small>원</small></div>
+            <p class="sub" id="netSub">세전 월급 0원 · 공제 합계 0원</p>
+          </div>
+          <div class="tiles">
+            <div class="tile"><span>연 실수령액</span><b id="tileAnnual">0원</b></div>
+            <div class="tile"><span>연 공제 합계</span><b id="tileDeduct">0원</b></div>
+            <div class="tile"><span>공제율</span><b id="tileRate">0%</b></div>
+          </div>
+          <div class="rows" id="salaryRows"></div>
+          <button class="chips" id="copySalary" type="button" style="margin-top:12px;border:0;background:none;padding:0"><span style="display:inline-block;font-size:11.5px;font-weight:800;color:var(--blue2);background:var(--weak);border:1px solid #c6defc;padding:8px 12px;border-radius:999px">결과 복사</span></button>
+          <div class="warnbox info" id="salaryNote" style="margin-top:14px">소득세는 국세청 <b>근로소득 간이세액표</b>에서 찾은 금액입니다. 연말정산에서 실제 세금이 다시 정해집니다.</div>
+        </section>
+
+        <div class="cmp">
+          <h3>2026년 → 2027년, 내 월급은 얼마나 달라지나</h3>
+          <p class="desc">같은 세전 금액 기준입니다. 국민연금 요율이 9.5%→10%, 장기요양보험료율이 0.9448%→0.9994%로 오릅니다.</p>
+          <div class="scroll"><table class="tbl" id="yearCmp"></table></div>
+        </div>
+
+        <div class="cmp">
+          <h3>연봉 구간별 실수령액</h3>
+          <p class="desc" id="rangeDesc">위에서 고른 부양가족·비과세 조건을 그대로 적용했습니다. 퇴직금 별도 기준.</p>
+          <div class="scroll"><table class="tbl" id="rangeTable"></table></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ 2. 퇴직금 ═══════════ -->
+  <section class="panel" id="panel-severance" role="tabpanel" aria-labelledby="tab-severance" hidden>
+    <div class="grid">
+      <form class="card" id="sevForm" onsubmit="return false">
+        <h2>재직 기간·급여 입력</h2>
+        <p class="hdesc">1년 이상 계속 근로하면 퇴직금이 발생합니다(근로자퇴직급여 보장법 제8조).</p>
+
+        <div class="two">
+          <div class="field">
+            <label for="hireDate">입사일</label>
+            <div class="inp"><input id="hireDate" type="date" value="2024-01-01" /></div>
+          </div>
+          <div class="field">
+            <label for="leaveDate">퇴사일</label>
+            <div class="inp"><input id="leaveDate" type="date" value="2026-12-31" /></div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="threeMonthPay">퇴직 전 3개월 급여 합계</label>
+          <div class="inp"><input id="threeMonthPay" type="text" inputmode="numeric" value="9,000,000" autocomplete="off" /><span class="unit">원</span></div>
+          <div class="chips" style="margin-top:7px">
+            <button type="button" data-sev="250">월 250만 ×3</button>
+            <button type="button" data-sev="300">월 300만 ×3</button>
+            <button type="button" data-sev="350">월 350만 ×3</button>
+            <button type="button" data-sev="400">월 400만 ×3</button>
+          </div>
+          <p class="hint">세전 기준. 3개월 합계 = 월급 × 3으로 넣으면 됩니다.</p>
+        </div>
+
+        <div class="field">
+          <label for="bonusYear">연간 상여금 <span style="font-weight:700;color:var(--sub2)">(1년치)</span></label>
+          <div class="inp"><input id="bonusYear" type="text" inputmode="numeric" value="0" autocomplete="off" /><span class="unit">원</span></div>
+          <p class="hint">평균임금에 3/12을 더합니다. 없으면 0.</p>
+        </div>
+
+        <div class="field" style="margin-bottom:0">
+          <label for="leaveAllow">연차수당 <span style="font-weight:700;color:var(--sub2)">(1년치)</span></label>
+          <div class="inp"><input id="leaveAllow" type="text" inputmode="numeric" value="0" autocomplete="off" /><span class="unit">원</span></div>
+          <p class="hint">퇴직 전 1년간 받은 연차수당도 평균임금에 3/12로 들어갑니다.</p>
+        </div>
+      </form>
+
+      <div>
+        <section class="card res" aria-live="polite">
+          <h2>예상 퇴직금</h2>
+          <p class="hdesc" id="sevNote">세전 · 퇴직소득세 별도</p>
+          <div class="big">
+            <span class="lb">세전 퇴직금</span>
+            <div class="val" id="sevVal">0<small>원</small></div>
+            <p class="sub" id="sevSub">1일 평균임금 × 30일 × 재직일수 ÷ 365</p>
+          </div>
+          <div class="tiles">
+            <div class="tile"><span>재직일수</span><b id="sevDays">0일</b></div>
+            <div class="tile"><span>3개월 일수</span><b id="sev3mDays">0일</b></div>
+            <div class="tile"><span>1일 평균임금</span><b id="sevAvg">0원</b></div>
+          </div>
+          <div class="rows" id="sevRows"></div>
+          <div class="warnbox bad" id="sevShort" hidden>1년 미만이라 법정 퇴직금은 없습니다. 다만 취업규칙·근로계약에서 정했다면 지급될 수 있어요.</div>
+          <div class="warnbox info" id="sevNote2">퇴직금은 퇴직소득세를 뺀 금액으로 받습니다. IRP에 넣으면 세금이 미뤄집니다.</div>
+        </section>
+
+        <div class="cmp">
+          <h3>이렇게 계산했습니다</h3>
+          <p class="desc">근로기준법 제2조 제1항 제6호·시행령 제2조의 평균임금 산정 방식입니다.</p>
+          <div class="rows" id="sevDetail" style="border-top:0"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ 3. 실업급여 ═══════════ -->
+  <section class="panel" id="panel-unemp" role="tabpanel" aria-labelledby="tab-unemp" hidden>
+    <div class="grid">
+      <form class="card" id="unempForm" onsubmit="return false">
+        <h2>이직 정보 입력</h2>
+        <p class="hdesc">구직급여는 퇴직 전 평균임금의 60%에 상·하한을 적용합니다(고용보험법 제46조).</p>
+
+        <div class="field">
+          <span class="flabel">이직(퇴사) 연도</span>
+          <div class="chips" id="uYearChips" role="group" aria-label="이직 연도">
+            <button type="button" data-uyear="2026" data-fill="uyear-2026" aria-pressed="true">2026년</button>
+            <button type="button" data-uyear="2027" data-fill="uyear-2027" aria-pressed="false">2027년</button>
+          </div>
+          <p class="hint">상·하한액은 이직일이 속한 해 기준입니다.</p>
+        </div>
+
+        <div class="field">
+          <label for="ageInput">퇴직 당시 만 나이</label>
+          <div class="inp"><input id="ageInput" type="text" inputmode="numeric" value="31" autocomplete="off" /><span class="unit">세</span></div>
+          <div class="chips" style="margin-top:7px">
+            <button type="button" data-age="29">29세</button>
+            <button type="button" data-age="39">39세</button>
+            <button type="button" data-age="49">49세</button>
+            <button type="button" data-age="55">55세</button>
+          </div>
+          <p class="hint">50세 이상이면 소정급여일수가 늘어납니다.</p>
+        </div>
+
+        <div class="field">
+          <label for="insuredMonths">고용보험 가입기간</label>
+          <div class="inp"><input id="insuredMonths" type="text" inputmode="numeric" value="24" autocomplete="off" /><span class="unit">개월</span></div>
+          <div class="chips" style="margin-top:7px">
+            <button type="button" data-months="8">8개월</button>
+            <button type="button" data-months="18">1년 6개월</button>
+            <button type="button" data-months="36">3년</button>
+            <button type="button" data-months="72">6년</button>
+            <button type="button" data-months="132">11년</button>
+          </div>
+          <p class="hint">수급자격은 이직 전 18개월간 피보험 단위기간 180일 이상이 기본입니다.</p>
+        </div>
+
+        <div class="field" style="margin-bottom:0">
+          <label for="prevPay">퇴직 전 월급</label>
+          <div class="inp"><input id="prevPay" type="text" inputmode="numeric" value="3,000,000" autocomplete="off" /><span class="unit">원</span></div>
+          <p class="hint">세전 월급 × 3개월 ÷ 92일로 1일 평균임금을 구합니다.</p>
+        </div>
+      </form>
+
+      <div>
+        <section class="card res" aria-live="polite">
+          <h2>하루 구직급여</h2>
+          <p class="hdesc" id="uNote">2026년 이직자 기준 · 1일 8시간</p>
+          <div class="big">
+            <span class="lb">1일 구직급여액</span>
+            <div class="val" id="uVal">0<small>원</small></div>
+            <p class="sub" id="uSub">기초일액 0원 × 60%</p>
+          </div>
+          <div class="tiles">
+            <div class="tile"><span>받는 일수</span><b id="uDays">0일</b></div>
+            <div class="tile"><span>월 예상 (30일)</span><b id="uMonth">0원</b></div>
+            <div class="tile"><span>총 예상</span><b id="uTotal">0원</b></div>
+          </div>
+          <div class="rows" id="uRows"></div>
+          <div class="warnbox amber" id="uCeilNote" hidden>2027년 상한액은 아직 확정되지 않았습니다(2026년 1일 68,100원). 평균임금이 높아 60%가 7만 원을 넘으면 실제 수령액은 상한에서 잘릴 수 있어요.</div>
+          <div class="warnbox info" id="uReqNote">실제 수급은 고용센터 심사로 정해집니다. 권고사직·계약만료 등 이직 사유가 수급 자격에 영향을 줍니다.</div>
+        </section>
+
+        <div class="cmp">
+          <h3>소정급여일수 (고용보험법 시행령 별표 1)</h3>
+          <p class="desc" id="uDaysDesc">퇴직 당시 나이와 가입기간으로 정해집니다. 지금 조건은 강조해 두었습니다.</p>
+          <div class="scroll"><table class="tbl" id="uDaysTable"></table></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ CTA ═══════════ -->
+  <section class="cta" aria-labelledby="h-cta">
+    <span class="eyebrow">매달 반복되는 정산</span>
+    <h3 id="h-cta">근무표에 기록만 하면 <em>세후 급여까지 자동</em>으로 정리되는 시트도 있습니다</h3>
+    <div class="cta-actions">
+      <a class="btn primary" href="https://ctee.kr/item/store/121732" target="_blank" rel="noopener noreferrer">크티에서 주휴·연장수당 시트 받기 (2,900원)</a>
+      <a class="btn ghost" href="https://kmong.com/@치킨무야" target="_blank" rel="noopener noreferrer">크몽에서 교대근무·급여 시트 보기</a>
+    </div>
+    <a class="link" href="https://ctee.kr/place/chickenmu" target="_blank" rel="noopener noreferrer">치킨무야 크티 상점 전체 보기 →</a>
+    <p class="cta-foot">이 계산기는 계속 무료입니다. 시트는 같은 계산식을 엑셀·구글시트로 옮겨 둔 유료 템플릿입니다.</p>
+  </section>
+
+  <!-- ═══════════ 기준 ═══════════ -->
+  <section class="basis" aria-labelledby="h-basis">
+    <h2 id="h-basis">계산 기준과 근거</h2>
+    <ul>
+      <li><b>최저임금</b> : 2026년 시간급 <b>10,320원</b>(고용노동부 고시 제2025-47호) · 2027년 <b>10,700원</b>(고시 제2026-60호, 2026.8.5.)</li>
+      <li><b>4대보험 (2026년)</b> : 국민연금 9.5%(근로자 4.75%, 기준소득월액 41만~659만 원) · 건강보험 7.19%(3.595%) · 장기요양 건강보험료의 13.14%(0.9448%) · 고용보험 실업급여 1.8%(0.9%)</li>
+      <li><b>4대보험 (2027년)</b> : 국민연금 10%(5.0%) · 건강보험 7.19% 동결 · 장기요양 0.9994%(건강보험료의 13.90%) · 고용보험 동일 — 2027년 건강보험료율은 2026.9.8. 건강보험정책심의위원회 의결</li>
+      <li><b>근로소득세</b> : 소득세법 시행령 별표 2 <b>근로소득 간이세액표</b>(2026.2.27. 개정, 2026.3.1. 이후 원천징수분)의 월급여액·공제대상가족수 구간 금액을 그대로 조회하고, 8~20세 자녀 수에 따른 차감액(1명 20,830원·2명 45,830원·3명 이상 45,830원+1명당 33,330원)을 뺍니다.</li>
+      <li><b>지방소득세</b> : 원천징수 소득세의 10% (지방세법 제103조의13)</li>
+      <li><b>퇴직금</b> : 계속근로 1년 이상, 평균임금 30일분 이상(근로자퇴직급여 보장법 제8조). 평균임금 = (퇴직 전 3개월 임금 + 연간 상여금×3/12 + 연차수당×3/12) ÷ 3개월 일수(근로기준법 제2조·시행령 제2조)</li>
+      <li><b>구직급여</b> : 기초일액의 60%(고용보험법 제46조). 2026년 이직자 1일 상한 <b>68,100원</b>(시행령 제68조, 임금일액 113,500원), 하한 <b>66,048원</b>(최저임금 10,320원×80%×8시간). 2027년 이직자 하한은 <b>68,480원</b>(10,700원×80%×8시간). 소정급여일수 120~270일(시행령 별표 1)</li>
+    </ul>
+    <p>계산 결과는 참고용입니다. 실제 급여명세서의 공제액은 사업장의 보수월액 결정·정산 방식, 비과세 항목, 원천징수 비율(80%·100%·120%) 선택에 따라 달라질 수 있습니다. 퇴직금·실업급여는 고용센터와 회계 처리에 따라 최종 금액이 정해집니다. <b>입력한 값은 서버로 전송되지 않고 브라우저 안에서만 계산됩니다.</b></p>
+    <div class="sign"><span>만든 사람 · 치킨무야</span><span>2026년 12월 기준</span></div>
+  </section>
+
+  <!-- 공통 · 같이 쓰면 편한 도구 -->
+  <section class="cmtools" aria-labelledby="cmtools-h">
+    <h2 id="cmtools-h">같이 쓰면 편한 도구 <span>치킨무야 무료 웹툴 6종</span></h2>
+    <p class="cmtools-desc">회원가입·설치 없이 브라우저에서 바로 쓰고, 입력한 값은 서버로 보내지 않습니다.</p>
+    <ul>
+    <li><a href="https://chickenmuya.github.io/shift-pay-calculator/"><b>1호 · 주휴·연장·야간수당 계산기</b><small>시급만 넣으면 주휴·야간수당과 세후 월급까지 10초</small></a></li>
+    <li><a href="https://chickenmuya.github.io/shift-calendar-generator/"><b>2호 · 교대근무 캘린더 생성기</b><small>주야비휴 패턴을 월별 달력·캘린더 파일(.ics)로</small></a></li>
+    <li><a href="https://chickenmuya.github.io/rent-tax-refund-calculator/"><b>3호 · 월세·연말정산 환급 계산기</b><small>월세 세액공제·중소기업 감면 반영 환급액</small></a></li>
+    <li><a href="https://chickenmuya.github.io/jeonse-wolse-calculator/"><b>4호 · 전세·월세 전환율 계산기</b><small>법정 5.25% 상한과 전세대출 이자 비교</small></a></li>
+    <li><a href="https://chickenmuya.github.io/qr-card-generator/"><b>5호 · QR·와이파이 카드 생성기</b><small>와이파이·링크·명함 QR을 카드 이미지로 저장</small></a></li>
+    <li><div class="cur" aria-current="true"><b>6호 · 연봉 실수령액·퇴직금·실업급여</b><small>4대보험·간이세액표로 세후 월급, 퇴직금, 구직급여까지</small><em>지금 보는 중</em></div></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>© 2026 치킨무야 · 이 사이트의 무료 도구 6종은 회원가입 없이 사용할 수 있습니다.</footer>
+
+<noscript><p style="padding:20px;text-align:center">이 계산기는 자바스크립트로 계산합니다. 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ══════════ 근로소득 간이세액표 (소득세법 시행령 별표2, 2026.2.27. 개정) ══════════
+     월급여 770천원~9,980천원 646행. 값은 모두 10원 단위라 10으로 나눠 base36 4자리로 저장. */
+var CM_TAXRAW="00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002w000000000000000000000000000000000000000000330000000000000000000000000000000000000000003a0000000000000000000000000000000000000000003h0000000000000000000000000000000000000000003o0000000000000000000000000000000000000000003v00000000000000000000000000000000000000000042000000000000000000000000000000000000000000490000000000000000000000000000000000000000004g0000000000000000000000000000000000000000004n0000000000000000000000000000000000000000004u00000000000000000000000000000000000000000051000000000000000000000000000000000000000000580000000000000000000000000000000000000000005f0000000000000000000000000000000000000000005m0000000000000000000000000000000000000000005t00000000000000000000000000000000000000000060000000000000000000000000000000000000000000670000000000000000000000000000000000000000006e0000000000000000000000000000000000000000006l0000000000000000000000000000000000000000006s0000000000000000000000000000000000000000006y000000000000000000000000000000000000000000750000000000000000000000000000000000000000007c0000000000000000000000000000000000000000007j0000000000000000000000000000000000000000007q0000000000000000000000000000000000000000007x000000000000000000000000000000000000000000840000000000000000000000000000000000000000008b0000000000000000000000000000000000000000008i0000000000000000000000000000000000000000008p0000000000000000000000000000000000000000008w000000000000000000000000000000000000000000930000000000000000000000000000000000000000009a0000000000000000000000000000000000000000009h0000000000000000000000000000000000000000009o0000000000000000000000000000000000000000009v000000000000000000000000000000000000000000a2000000000000000000000000000000000000000000aa000000000000000000000000000000000000000000al000000000000000000000000000000000000000000av000000000000000000000000000000000000000000b5000000000000000000000000000000000000000000bg000000000000000000000000000000000000000000bq000000000000000000000000000000000000000000c0000000000000000000000000000000000000000000cb000000000000000000000000000000000000000000cl000000000000000000000000000000000000000000cv000000000000000000000000000000000000000000d6000000000000000000000000000000000000000000dg000000000000000000000000000000000000000000dq000000000000000000000000000000000000000000e1000000000000000000000000000000000000000000eb000000000000000000000000000000000000000000el000000000000000000000000000000000000000000ew000000000000000000000000000000000000000000f6000000000000000000000000000000000000000000fg002y00000000000000000000000000000000000000fr003900000000000000000000000000000000000000g1003j00000000000000000000000000000000000000gb003t00000000000000000000000000000000000000gm004400000000000000000000000000000000000000gw004e00000000000000000000000000000000000000h6004o00000000000000000000000000000000000000hh004z00000000000000000000000000000000000000hr005900000000000000000000000000000000000000i1005j00000000000000000000000000000000000000ic005u00000000000000000000000000000000000000im006400000000000000000000000000000000000000iw006e00000000000000000000000000000000000000j7006p00000000000000000000000000000000000000jh006z00000000000000000000000000000000000000jr007900000000000000000000000000000000000000k1007j00000000000000000000000000000000000000kc007u00000000000000000000000000000000000000km008400000000000000000000000000000000000000kw008e00000000000000000000000000000000000000l7008p00000000000000000000000000000000000000lh008z00000000000000000000000000000000000000lr009900000000000000000000000000000000000000m2009k00000000000000000000000000000000000000mc009u00000000000000000000000000000000000000mm00a400000000000000000000000000000000000000mx00af00000000000000000000000000000000000000n700ap00000000000000000000000000000000000000nh00az00000000000000000000000000000000000000ns00ba00000000000000000000000000000000000000o200bk00000000000000000000000000000000000000oc00bu00000000000000000000000000000000000000os00ca00000000000000000000000000000000000000pc00cu00000000000000000000000000000000000000px00df00000000000000000000000000000000000000qi00e000000000000000000000000000000000000000r200ek00000000000000000000000000000000000000rn00f500000000000000000000000000000000000000s800fq00000000000000000000000000000000000000ss00ga00000000000000000000000000000000000000td00gv00000000000000000000000000000000000000ty00hg00000000000000000000000000000000000000ui00i000000000000000000000000000000000000000v300il00000000000000000000000000000000000000vo00j600000000000000000000000000000000000000w800jq00000000000000000000000000000000000000wt00kb00000000000000000000000000000000000000xe00kw00000000000000000000000000000000000000xy00lg00000000000000000000000000000000000000yj00m100000000000000000000000000000000000000z400mm00000000000000000000000000000000000000zo00n6000000000000000000000000000000000000010900nr000000000000000000000000000000000000010u00oc000000000000000000000000000000000000011e00ow002w00000000000000000000000000000000011z00ph003g00000000000000000000000000000000012k00q2004000000000000000000000000000000000013400qm004k00000000000000000000000000000000013p00r7005300000000000000000000000000000000014a00rs005n00000000000000000000000000000000014u00sc006700000000000000000000000000000000015f00sx006r00000000000000000000000000000000015z00th007b00000000000000000000000000000000016k00u2007v00000000000000000000000000000000017500un008e00000000000000000000000000000000017p00v7008y00000000000000000000000000000000018a00vs009i00000000000000000000000000000000018v00wd00a200000000000000000000000000000000019f00wx00am0000000000000000000000000000000001a000xi00b60000000000000000000000000000000001al00y300bq0000000000000000000000000000000001b500yn00c9002w000000000000000000000000000001bq00z800ct003g000000000000000000000000000001cb00zt00dd0040000000000000000000000000000001cv010d00dx004j000000000000000000000000000001dg010y00eh0053000000000000000000000000000001e1011j00f1005n000000000000000000000000000001el012300fk0067000000000000000000000000000001f6012o00g4006r000000000000000000000000000001fr013900go007b000000000000000000000000000001gg013t00h8007u000000000000000000000000000001hc014e00hs008e000000000000000000000000000001i8014z00ic008y000000000000000000000000000001j5015j00iw009i000000000000000000000000000001k1016400jf00a2000000000000000000000000000001kx016p00jz00am000000000000000000000000000001lt017900kj00b6000000000000000000000000000001mp017u00l300bp000000000000000000000000000001nl018f00ln00c9002w00000000000000000000000001oh018z00m700ct003g00000000000000000000000001pd019k00mq00dd003z00000000000000000000000001qa01a400na00dx004j00000000000000000000000001r601ap00nu00eh005300000000000000000000000001s201ba00oe00f0005n00000000000000000000000001sy01bu00oy00fk006700000000000000000000000001tu01cf00pi00g4006r00000000000000000000000001uq01d000q200go007b00000000000000000000000001vm01dk00ql00h8007u00000000000000000000000001wi01e500r500hs008e00000000000000000000000001xf01eq00rp00ic008y00000000000000000000000001yb01fa00s900iv009i00000000000000000000000001z701fv00st00jf00a2000000000000000000000000020301gn00td00jz00am000000000000000000000000020z01hj00tw00kj00b5000000000000000000000000021v01if00ug00l300bp000000000000000000000000022r01jb00v000ln00c9002w00000000000000000000023o01k800vk00m600ct003f00000000000000000000024k01l400w400mq00dd003z00000000000000000000025g01m000wo00na00dx004j00000000000000000000026c01mw00x800nu00eh005300000000000000000000027801ns00xr00oe00f0005n00000000000000000000028401oo00yb00oy00fk006700000000000000000000029001pk00yv00pi00g4006r00000000000000000000029w01qg00zf00q100go007a0000000000000000000002at01rd00zz00ql00h8007u0000000000000000000002bp01s9010j00r500hs008e0000000000000000000002cl01t5011200rp00ib008y0000000000000000000002dh01u1011m00s900iv009i0000000000000000000002ed01ux012600st00jf00a20000000000000000000002f901vt012q00tc00jz00al0000000000000000000002g501wp013a00tw00kj00b50000000000000000000002h101xl013u00ug00l300bp0000000000000000000002hy01yi014d00v000lm00c9002v000000000000000002iu01ze014x00vk00m600ct003f000000000000000002jq020a015h00w400mq00dd003z000000000000000002km0216016100wo00na00dx004j000000000000000002li0222016l00x700nu00eg0053000000000000000002me022y017500xr00oe00f0005n000000000000000002na023u017p00yb00oy00fk0067000000000000000002o7024r018800yv00ph00g4006q000000000000000002p3025n018s00zf00q100go007a000000000000000002pz026j019c00zz00ql00h8007u000000000000000002qw027g019x010j00r600hs008f000000000000000002ru028e01ai011400rr00id0090000000000000000002ss029c01b3011q00sc00iz009l000000000000000002tr02ab01bo012b00sx00jk00a6000000000000000002up02b901c9012w00ti00k500ar000000000000000002vn02c701cv013h00u400kq00bd000000000000000002wl02d501dg014200up00lb00by000000000000000002xk02e401e1014n00va00lw00cj003500000000000002yi02f201em015900vv00mi00d4003r00000000000002zv02g001f7015u00wg00n300dp004c000000000000032902gy01ft016f00x200no00eb004x000000000000034m02hw01gk017000xn00o900ew005i000000000000037002iv01hh017l00y800ou00fh0063000000000000039e02jt01ie018700yt00pg00g2006p00000000000003br02kr01jb018s00ze00q100gn007a00000000000003e502lp01k8019d010000qm00h9007v00000000000003gi02mo01l5019y010l00r700hu008g00000000000003iw02nm01m201aj011600rs00if009100000000000003la02ok01mz01b5011r00se00j0009n00000000000003nn02pi01nw01bq012c00sz00jl00a800000000000003q102qh01ot01cb012y00tk00k700at00000000000003se02rf01pq01cw013j00u500ks00be00000000000003us02sd01qn01dh014400uq00ld00bz00000000000003x502tb01rk01e3014p00vc00ly00cl00370000000003zj02u901sh01eo015a00vx00mj00d6003s00000000041x02v801te01f9015v00wi00n400dr004d00000000044a02w601ub01fu016h00x300nq00ec004z00000000046o02x401v801gn017200xo00ob00ex005k00000000049102y201w401hj017n00ya00ow00fj00650000000004bf02z101x101ig018800yv00ph00g4006q0000000004ds031601xy01jd018t00zg00q200gp007b0000000004g6033k01yv01ka019f010100qo00ha007x0000000004ik035y01zs01l701a0010m00r900hv008i0000000004kx038b020p01m401al011800ru00ih00930000000004nb03ap021m01n101b6011t00sf00j2009o0000000004po03d2022j01ny01br012e00t000jn00a90000000004s203fg023g01ov01cd012z00tm00k800av0000000004uf03ht024d01ps01cy013k00u700kt00bg0000000004wt03k7025a01qp01dj014600us00lf00c10000000004z703ml026701rm01e4014r00vd00m000cm00390000051k03oy027401sj01ep015c00vy00ml00d7003u0000053y03rc028101tg01fb015x00wk00n600dt004f0000056b03tp028y01ud01fw016i00x500nr00ee00500000058p03w3029v01va01gp017300xq00oc00ez005l000005b203yg02as01w701hm017p00yb00oy00fk0067000005dg040u02bp01x401ij018a00yw00pj00g5006s000005fu043802cm01y101jg018v00zi00q400gr007d000005i7045l02dj01yy01kd019g010300qp00hc007y000005kl047z02eg01zv01la01a1010o00ra00hx008j000005my04ac02fd020s01m701an011900rw00ii0095000005qj04dx02gq022501nk01bi012500sr00je00a0000005va04io02ik023z01pe01cp013b00ty00kk00b70000060104nf02ke025t01r801dv014i00v400lr00cd0030064s04s602m8027n01t201f2015o00wb00mx00dk0046069j04wx02o2029h01uw01gb016v00xh00o400eq005d06ea051o02pw02bb01wq01i5018100yn00pa00fw006j06j2056g02rq02d501yk01jz019700zu00qg00h3007p06nt05b702tk02ez020e01lt01ae011000rn00i9008w06sk05fy02ve02gt022801nn01bk012700st00jg00a206xb05kp02x802in024201ph01cq013d00tz00km00b8072205pg02z202kh025w01rb01dx014j00v600ls00cf076t05u7033g02mb027q01t501f3015q00wc00mz00dl07d305yy038102o5029k01uz01ge016w00xj00o500es07jw063q03cm02pz02be01wt01i8018300yp00pc00fy07qo068h03h702rs02d701ym01k1019900zv00qi00h407xh06d803ls02tm02f1020g01lv01af011200ro00ib084906hz03qd02vg02gv022a01np01bm012800sv00jh08b206mq03uq02x702im024101pg01cq013d00tz00km08hu06rh03z302yy02kd025s01r701dv014h00v400lq08on06w9043f032z02m4027j01sy01ez015l00w800mu08vf0710047s037b02nu029901uo01g3016p00xc00ny0928075r04c403bo02pl02b001wf01hu017u00yg00p3099007bk04gh03g002rb02cq01y501jk018y00zk00q709ft07id04kt03kd02t202eh01zw01lb01a2010p00rb09ml07p504p603op02ut02g8021n01n201b6011t00sf09te07vy04ti03t202wj02hy023d01os01cb012x00tk0a06082q04xv03xe02ya02jp025401qj01df014100uo0a6z089j0527041q031a02lf026u01s901ej015600vs0adr08gb056j0463035m02n6028l01u001fn016a00ww0akk08n405aw04af039z02ow02ab01vq01h5017e00y10arc08tw05f804es03eb02qn02c201xh01iw018i00z50ay5090p05jl04j403io02se02dt01z801kn019m01090b4x097h05nx04nh03n002u402fj020y01md01ar011d0bbq09ea05sa04rt03rd02vv02ha022p01o401bv012h0bii09l205wm04w603vp02xl02j0024f01pu01cz013m0bpb09rv060z050i040202zl02kr026601rl01e3014q0bw309yn065b054v044e033y02mi027x01tc01f8015u0c2w0a5g069n0597048q038a02o8029n01v201gh016y0cnc0ai106i205hl04h503go02rl02d001yf01ju01940cur0ape06mt05md04lw03lg02ti02ex020c01lr01ac0d260aws06rk05r404qn03q702ve02gt022801nn01bk0d9l0b4506wb05vv04ve03uy02xa02ip024401pj01cs0dh00bbj0712060m050503zp02z802km026101rg01e00dof0biw075u065d054x044g034002mi027x01tc01f80dvu0bqa07bo06a4059o0497038r02of029u01v901go0e390bxn07ih06ev05ef04dy03di02qb02bq01x501ik0eao0c5107p906jn05j604iq03i902s802dn01z201kh0ei30cce07w206oe05nx04nh03n002u402fj020y01md0epi0cjs082u06t505so04s803rr02w102hg022v01oa0ewx0cr5089n06xw05xg04wz03wj02xx02jc024r01q60f4c0cyj08gf072n0627051q041a030t02l9026o01s30fbr0d5w08n8077e066y056h0461035k02n5028k01tz0fj60dda08u007dx06bp05b804as03ab02p102ag01vv0fql0dkn090t07kq06gg05g004fj03f302qy02cd01xs0fy00ds1097l07ri06l705kr04ka03ju02su02e901zo0g5f0dze09ee07yb06py05pi04p103ol02ur02g6021l0gcu0e6s09l6085306uq05u904tt03tc02wn02i2023h0gk90ee509rz08bw06zh05z004yk03y302yk02jz025e0gro0elj09yr08io0748063r053b042u032e02lv027a0gz30esw0a5k08ph079e068j0582047m037502ns02970h6i0f0a0acc08w907g606da05ct04cd03bw02po02b30hdx0f7n0aj5093207mz06i105hk04h403gn02rl02d00hlc0ff10apx099u07tr06ms05mb04lv03le02th02ew0hsr0fme0awq09gn080k06rj05r304qm03q602ve02gt0i060fts0b3i09nf087c06wa05vu04vd03ux02xa02ip0i7l0g150bab09u808e50711060l050403zo02z702kl0if00g8j0bh30a1008kx075t065c054w044f033z02mi0imf0gfw0bnw0a7t08rq07bn06a3059n0496038q02oe0itu0gna0buo0ael08yi07if06eu05ee04dx03dh02qb0j190gun0c1h0ale095b07p806jm05j504ip03i802s70j8o0h210c890as609c307w006od05nw04ng03mz02u40jg30h9e0cf20ayz09iw082t06t405sn04s703rq02w00jni0hgs0clu0b5r09po089l06xv05xe04wy03wh02xx0jux0ho50csn0bck09wh08ge072m0626051p0419030s0k2c0hvj0czf0bjc0a3908n6077d066x056g0460035j0ka40i3a0d6l0bqi0aaf08uc07e906bx05bh04b003ak0khx0ib10ddr0bxo0ahl091i07lf06gy05gh04g103fk0kpp0iis0dkx0c4u0aor098o07sl06lz05li04l203kl0kxi0iqj0ds30cc00avx09fu07zr06qz05qj04q203pm0lc80j580e670cq40ba109ty08dv06xs05vj04v303um0lk10jcz0edd0cxa0bh70a1408l1074y060k050303zn0lrt0jkq0ekj0d4g0bod0a8a08s707c4065k0554044n0lzm0jsh0erp0dbm0bvj0afg08zd07ja06al05a5049o0m7e0k080eyv0dis0c2p0amm096j07qg06fm05f504ep0mf70k7z0f610dpy0c9v0ats09dp07xm06km05k604jp0mmz0kfq0fd70dx40ch10b0y09kv084s06pn05p604oq0mus0knh0fkd0e4a0co70b8409s108by06vv05u704tq0n2k0kv80frj0ebg0cvd0bfa09z708j4073105z804yr0nad0l2z0fyp0eim0d2j0bmg0a6d08qa07a70648053s0ni50laq0g5v0eps0d9p0btm0adj08xg07hd0699058s0npy0lih0gd10ewy0dgv0c0s0akp094m07oj06e905dt0nxq0lq80gk70f440do10c7y0arv09bs07vp06ja05it0o5j0lxz0grd0fba0dv70cf40az109iy082v06ob05nu0odb0m5q0gyj0fig0e2d0cma0b6709q408a106ty05sv0ol40mdh0h5p0fpm0e9j0ctg0bdd09xa08h7071405xv0osw0ml80hcv0fws0egp0d0m0bkj0a4g08od078a062w0p0p0msz0hk10g3y0env0d7s0brp0abm08vj07fg067w0p8h0n0q0hr70gb40ev10dey0byv0ais092p07mm06cx0pga0n8h0hyd0gia0f270dm40c610apy099v07ts06hy0po20ng80i5j0gpg0f9d0dta0cd70ax409h1080y06my0pvv0nnz0icp0gwm0fgj0e0g0ckd0b4a09o7088406s10q3n0nvq0ijv0h3s0fnp0e7m0crj0bbg09vd08fa06z70qbg0o3h0ir10hay0fuv0ees0cyp0bim0a2j08mg076d0qj80ob80iy70hi40g210ely0d5v0bps0a9p08tm07dj0qr10oiz0j5d0hpa0g970et40dd10bwy0agv090s07kp0qyt0oqq0jcj0hwg0ggd0f0a0dk70c440ao1097y07rv0r6m0oyh0jjp0i3m0gnj0f7g0drd0cba0av709f407z10ree0p680jqv0ias0gup0fem0dyj0cig0b2d09ma08670rm70pdz0jy10ihy0h1v0fls0e5p0cpm0b9j09tg08dd0rtz0plq0k570ip40h910fsy0ecv0cws0bgp0a0m08kj0s1s0pth0kcd0iwa0hg70g040ek10d3y0bnv0a7s08rp0s9k0q180kjj0j3g0hnd0g7a0er70db40bv10aey08yv0shd0q8z0kqp0jam0huj0geg0eyd0dia0c270am409610sp50qgq0kxv0jhs0i1p0glm0f5j0dpg0c9d0ata09d70swy0qoh0l510joy0i8v0gss0fcp0dwm0cgj0b0g09kd0t4q0qw80lc70jw40ig10gzy0fjv0e3s0cnp0b7m09rj0tcj0r3z0ljd0k3a0in70h740fr10eay0cuv0bes09yp0tkb0rbq0lqj0kag0iud0hea0fy70ei40d210bly0a5v0ts40rjh0lxp0khm0j1j0hlg0g5d0epa0d970bt40ad10tzw0rr80m4v0kos0j8p0hsm0gcj0ewg0dgd0c0a0ak70u7p0ryz0mc10kvy0jfv0hzs0gjp0f3m0dnj0c7g0ard0ufh0s6q0mj70l340jn10i6y0gqv0fas0dup0cem0ayj0una0seh0mqd0laa0ju70ie40gy10fhy0e1v0cls0b5p0uv20sm80mxj0lhg0k1d0ila0h570fp40e910csy0bcv0v2v0stz0n4p0lom0k8j0isg0hcd0fwa0eg70d040bk10van0t1q0nbv0lvs0kfp0izm0hjj0g3g0end0d7a0br70vig0t9h0nj10m2y0kmv0j6s0hqp0gam0euj0deg0byd0vq80th80nq70ma40ku10jdy0hxv0ghs0f1p0dlm0c5j0vy10toz0nxd0mha0l170jl40i510goy0f8v0dss0ccp0w5t0twq0o4j0mog0l8d0jsa0ic70gw40fg10dzy0cjv0wdm0u4h0obp0mvm0lfj0jzg0ijd0h3a0fn70e740cr10wle0uc80oiv0n2s0lmp0k6m0iqj0hag0fud0eea0cy70wt70ujz0oq10n9y0ltv0kds0ixp0hhm0g1j0elg0d5d0x0z0urq0ox70nh40m110kky0j4v0hos0g8p0esm0dcj0x8s0uzh0p4d0noa0m870ks40jc10hvy0gfv0ezs0djp0xgk0v780pbj0nvg0mfd0kza0jj70i340gn10f6y0dqv0xod0vez0pip0o2m0mmj0l6g0jqd0iaa0gu70fe40dy10xw50vmq0ppv0o9s0mtp0ldm0jxj0ihg0h1d0fla0e570y3y0vuh0px10ogy0n0v0lks0k4p0iom0h8j0fsg0ecd0ybq0w280q470oo40n810lry0kbv0ivs0hfp0fzm0ejj0yjj0w9z0qbd0ova0nf70lz40kj10j2y0hmv0g6s0eqp0yrb0whq0qij0p2g0nmd0m6a0kq70ja40hu10gdy0exv10am0y100spm0r9j0ptg0odd0mxa0lh70k140il10h4y10pg0yfs0t3w0rnt0q7q0orn0nbk0lvh0kfe0izb0hj810xp0ynm0tb80rv50qf20oyz0niw0m2t0kmq0j6n0hqk11aa0yvg0tik0s2h0qme0p6b0nq80ma50ku20jdz0hxw11mw0z3a0tpw0s9t0qtq0pdn0nxk0mhh0l1e0jlb0i5811zi0zb40tx80sh50r120pkz0o4w0mot0l8q0jsn0ick12c30ziy0u4k0soh0r8e0psb0oc80mw50lg20jzz0ijw12op0zqs0ubw0svt0rfq0pzn0ojk0n3h0lne0k7b0ir8131a0zym0uj80t350rn20q6z0oqw0nat0luq0ken0iyk13dw106g0uqk0tah0rue0qeb0oy80ni50m220klz0j5w13qi10ea0uxw0tht0s1q0qln0p5k0nph0m9e0ktb0jd8143310m40v580tp50s920qsz0pcw0nwt0mgq0l0n0jkk14fp10ty0vck0twh0sge0r0b0pk80o450mo20l7z0jrw14sa114t0vjw0u3t0snq0r7n0prk0obh0mve0lfb0jz8154w11hc0vr80ub50sv20rez0pyw0oit0n2q0lmn0k6k15hi11tw0vyk0uih0t2e0rmb0q680oq50na20ltz0kdw15u3126f0w5w0upt0t9q0rtn0qdk0oxh0nhe0m1b0kl8166p12iy0wd80ux50th20s0z0qkw0p4t0noq0m8n0ksk16ja12vh0wkk0v4h0toe0s8b0qs80pc50nw20mfz0kzw16vw13800wrw0vbt0tvq0sfn0qzk0pjh0o3e0mnb0l78178i13kk0wz80vj50u320smz0r6w0pqt0oaq0mun0lek17l313x30x6k0vqh0uae0sub0re80py50oi20n1z0llw17xp149m0xdw0vxt0uhq0t1n0rlk0q5h0ope0n9b0lt818aa14m50xl80w550up20t8z0rsw0qct0owq0ngn0m0k18mw14yo0xsk0wch0uwe0tgb0s080qk50p420nnz0m7w18zi15b80xzw0wjt0v3q0tnn0s7k0qrh0pbe0nvb0mf819c315nr0y780wr50vb20tuz0sew0qyt0piq0o2n0mmk19op160a0yek0wyh0vie0u2b0sm80r650pq20o9z0mtw1a1a16ct0ylw0x5t0vpq0u9n0stk0rdh0pxe0ohb0n181adw16pc0yt80xd50vx20ugz0t0w0rkt0q4q0oon0n8k1aqi171w0z0k0xkh0w4e0uob0t880rs50qc20ovz0nfw1b3317ef0z7w0xrt0wbq0uvn0tfk0rzh0qje0p3b0nn81bfp17qy0zf80xz50wj20v2z0tmw0s6t0qqq0pan0nuk1bsa183h0zmk0y6h0wqe0vab0tu80se50qy20phz0o1w1c4w18g00ztw0ydt0wxq0vhn0u1k0slh0r5e0ppb0o981chi18sk10180yl50x520voz0u8w0sst0rcq0pwn0ogk1cu31953108k0ysh0xce0vwb0ug80t050rk20q3z0onw1d6p19hm10fw0yzt0xjq0w3n0unk0t7h0rre0qbb0ov81dja19u510n80z750xr20waz0uuw0tet0ryq0qin0p2k1dvw1a6o10uk0zeh0xye0wib0v280tm50s620qpz0p9w1e8i1aj811500zlt0y5q0wpn0v9k0tth0sde0qxb0ph81el31avr11gq0zt50yd20wwz0vgw0u0t0skq0r4n0pok1exp1b8a11sg100h0yke0x4b0vo80u850ss20rbz0pvw1faa1bkt1247107t0yrq0xbn0vvk0ufh0sze0rjb0q381fmw1bxc12fx10f50yz20xiz0w2w0umt0t6q0rqn0qak1fzi1c9w12ro10mh0z6e0xqb0wa80uu50te20rxz0qhw1gc31cmf133e10tt0zdq0xxn0whk0v1h0tle0s5b0qp81gop1cyy13f4113s0zl20y4z0wow0v8t0tsq0scn0qwk1h1a1dbh13qv11fj0zse0ycb0ww80vg50u020sjz0r3w1hdw1do0142l11r90zzq0yjn0x3k0vnh0u7e0srb0rb81hqi1e0k14ec123010720yqz0xaw0vut0ueq0syn0rik1i331ed314q212eq10ee0yyb0xi80w250um20t5z0rpw1ifp1epm151s12qg10lq0z5n0xpk0w9h0ute0tdb0rx81isa1f2515dj132710t20zcz0xww0wgt0v0q0tkn0s4k1j4w1feo15p913dx112l0zkb0y480wo50v820trz0sbw1jhi1fr8161013po11ec0zrn0ybk0wvh0vfe0tzb0sj81ju31g3r16cq141e11q20zyz0yiw0x2t0vmq0u6n0sqk1k6p1gga16og14d4121s106b0yq80xa50vu20udz0sxw1kja1gst170714ov12dj10dn0yxk0xhh0w1e0ulb0t581kvw1h5c17bx150l12p910kz0z4w0xot0w8q0usn0tck1l8i1hhw17no15cc131010sb0zc80xw50wg20uzz0tjw1ll31huf17ze15o213cq111e0zjk0y3h0wne0v7b0tr81lxp1i6y18b415zs13og11d40zqw0yat0wuq0ven0tyk1maa1ijh18mv16bj140711ov0zy80yi50x220vlz0u5w1mmw1iw018yl16n914bx120l105k0yph0x9e0vtb0ud81mzi1j8k19ac16z014no12cc10cw0ywt0xgq0w0n0ukk1nc31jl319m217aq14ze12o210k80z450xo20w7z0urw1nop1jxm19xs17mg15b412zs10rk0zbh0xve0wfb0uz81o1a1ka51a9j17y715mv13bj11070zit0y2q0wmn0v6k1odw1kmo1al9189x15yl13n911bx0zq50ya20wtz0vdw1oqi1kz81ax018lo16ac13z011no0zxh0yhe0x1b0vl81p331lbr1b8q18xe16m214aq11ze104t0yoq0x8n0vsk1pfp1loa1bkg199416xs14mg12b410c50yw20xfz0vzw1psa1m0t1bw719kv179j14y712mv10jh0z3e0xnb0w781q4w1mdc1c7x19wl17l9159x12yl10qt0zaq0xun0wek1qhi1mpw1cjo1a8c17x015lo13ac10z00zi20y1z0wlw1qu31n2f1cve1ak2188q15xe13m211aq0zpe0y9b0wt81r6p1ney1d741avs18kg169413xs11mg0zwq0ygn0x0k1rja1nrh1div1b7j18w716kv149j11y710420ynz0x7w1rvw1o401dul1bj9197x16wl14l9129x10be0yvb0xf81s8i1ogk1e6c1bv019jo178c14x012lo10iq0z2n0xmk1sl31ot31ei21c6q19ve17k2158q12xe10q20z9z0xtw1sxp1p5m1ets1cig1a7417vs15kg139410xs0zhb0y181taa1pi51f5j1cu71aiv187j15w713kv119j0zon0y8k1tmw1puo1fh91d5x1aul18j9167x13wl11l90zvz0yfw1tzi1q781ft01dho1b6c18v016jo148c11x0103b0yn81uc31qjr1g4q1dte1bi2196q16ve14k2128q10an0yuk1uop1qwa1ggg1e541bts19ig177414vs12kg10hz0z1w1v1a1r8t1gs71egv1c5j19u717iv157j12w710pb0z981vdw1rlc1h3x1esl1ch91a5x17ul15j9137x10wn0zgk1vqi1rxw1hfo1f4c1ct01aho186c15v013jo118c0znw1w331saf1hre1fg21d4q1ate18i2166q13ve11k20zv81wfp1smy1i341frs1dgg1b5418ts16ig147411vs102k1wsa1szh1iev1g3j1ds71bgv195j16u714iv127j109w1x4w1tc01iql1gf91e3x1bsl19h9175x14ul12j910h81xhi1tok1j2c1gr01efo1c4c19t017ho156c12v010ok1xu31u131je21h2q1ere1cg21a4q17te15i2136q10vw1y6p1udm1jps1heg1f341crs1agg185415ts13ig11741yja1uq51k1j1hq71fev1d3j1as718gv165j13u711iv1yvw1v2o1kd91i1x1fql1df91b3x18sl16h9145x11ul1z8i1vf81kp01ido1g2c1dr01bfo194c16t014ho126c1zl31vrr1l0q1ipe1ge21e2q1bre19g2174q14te12i21zxp1w4a1lcg1j141gps1eeg1c3419rs17gg155412ts20aa1wgt1lo71jcv1h1j1eq71cev1a3j17s715gv135j20mw1wtc1lzx1jol1hd91f1x1cql1af9183x15sl13h920zi1x5w1mbo1k0c1hp01fdo1d2c1ar018fo164c13t021c31xif1mne1kc21i0q1fpe1de21b2q18re16g2144q21op1xuy1mz41kns1icg1g141dps1beg193416rs14gg221a1y7h1nav1kzj1io71gcv1e1j1bq719ev173j14s722dw1yk01nml1lb91izx1gol1ed91c1x19ql17f9153x22qi1ywk1nyc1ln01jbo1h0c1ep01cdo1a2c17r015fo23331z931oa21lyq1jne1hc21f0q1cpe1ae2182q15re23fp1zlm1ols1mag1jz41hns1fcg1d141aps18eg163423sa1zy51oxj1mm71kav1hzj1fo71dcv1b1j18q716ev244w20ao1p991mxx1kml1ib91fzx1dol1bd9191x16ql24hi20n81pl01n9o1kyc1in01gbo1e0c1bp019do172c24u320zr1pwq1nle1la21iyq1gne1ec21c0q19pe17e2256p21ca1q8g1nx41lls1jag1gz41ens1ccg1a1417ps25ja21ot1qk71o8v1lxj1jm71hav1ezj1co71acv181j25vw221c1qvx1okl1m991jxx1hml1fb91czx1aol18d9268i22dw1r7o1owc1ml01k9o1hyc1fn01dbo1b0c18p026l322qf1rje1p821mwq1kle1ia21fyq1dne1bc2190q26xp232y1rv41pjs1n8g1kx41ils1gag1dz41bns19cg27aa23fh1s6v1pvj1nk71l8v1ixj1gm71eav1bzj19o727mw23s01sil1q791nvx1lkl1j991gxx1eml1cb919zx27zu244w1suo1qjc1o801lwo1jlc1ha01eyo1cnc1ac028cu24ht1t6s1qvg1ok41m8s1jxg1hm41fas1czg1ao428pu24ur1tix1r7l1ow91mkx1k9l1hy91fmx1dbl1b09292u257o1tv21rjq1p8e1mx21klq1iae1fz21dnq1bce29fu25km1u771rvv1pkj1n971kxv1imj1gb71dzv1boj29su25xk1ujc1s801pwo1nlc1la01iyo1gnc1ec01c0o2a5u26ah1uvg1sk41q8s1nxg1lm41jas1gzg1eo41ccs2aiu26nf1v7l1sw91qkx1o9l1ly91jmx1hbl1f091cox2avu270c1vjq1t8e1qx21olq1mae1jz21hnq1fce1d122b8u27da1vvv1tkj1r971oxv1mmj1kb71hzv1foj1dd72blu27q81w801two1rlc1pa01myo1knc1ic01g0o1dpc2byu28351wk41u8s1rxg1pm41nas1kzg1io41gcs1e1g2cbu28g31ww91ukx1s9l1py91nmx1lbl1j091gox1edl2cou28t01x8e1ux21slq1qae1nz21lnq1jce1h121epq2d1u295y1xkj1v971sxv1qmj1ob71lzv1joj1hd71f1v2deu29iw1xwo1vlc1ta01qyo1onc1mc01k0o1hpc1fe02dru29vt1y8s1vxg1tm41ras1ozg1mo41kcs1i1g1fq42e4u2a8r1ykx1w9l1ty91rmx1pbl1n091kox1idl1g292ehu2alo1yx21wlq1uae1rz21pnq1nce1l121ipq1gee2euu2aym1z971wxv1umj1sb71pzv1noj1ld71j1v1gqj2f7u2bbk1zlc1xa01uyo1snc1qc01o0o1lpc1je01h2o2fku2boh1zxg1xm41vas1szg1qo41ocs1m1g1jq41hes2fxu2c1f209l1xy91vmx1tbl1r091oox1mdl1k291hqx2gau2cec20lq1yae1vz21tnq1rce1p121mpq1kee1i322gnu2cra20xv1ymj1wb71tzv1roj1pd71n1v1kqj1if72h0u2d4821a01yyo1wnc1uc01s0o1ppc1ne01l2o1irc2hdu2dh521m41zas1wzg1uo41scs1q1g1nq41les1j3g2hqu2du321y91zmx1xbl1v091sox1qdl1o291lqx1jfl2i3u2e7022ae1zz21xnq1vce1t121qpq1oee1m321jrq2igu2ejy22mj20b71xzv1voj1td71r1v1oqj1mf71k3v2itu2eww22yo20nc1yc01w0o1tpc1re01p2o1mrc1kg02j6u2f9t23as20zg1yo41wcs1u1g1rq41pes1n3g1ks42jju2fmr23mx21bl1z091wox1udl1s291pqx1nfl1l492jwu2fzo23z221nq1zce1x121upq1see1q321nrq1lge2k9u2gcm24b721zv1zoj1xd71v1v1sqj1qf71o3v1lsj2kmu2gpk24nc22c0200o1xpc1ve01t2o1qrc1og01m4o2kzu2h2h24zg22o420cs1y1g1vq41tes1r3g1os41mgs2lcu2hff25bl230920ox1ydl1w291tqx1rfl1p491msx2lpu2hsc25nq23ce21121ypq1wee1u321rrq1pge1n522m2u2i5a25zv23oj21d71z1v1wqj1uf71s3v1psj1nh72mfu2ii826c0240o21pc1ze01x2o1urc1sg01q4o1ntc2msu2iv526o424cs221g1zq41xes1v3g1ss41qgs1o5g2n5u2j83270924ox22dl20291xqx1vfl1t491qsx1ohl2niu2jl027ce251222pq20ee1y321vrq1tge1r521otq2o1c2jxy27oj25d7231v20qj1yf71w3v1tsj1rh71p5v2okb2kaw280o25pc23e0212o1yrc1wg01u4o1rtc1pi02p392knt28cs261g23q421es1z3g1ws41ugs1s5g1pu42pm82l0r28ox26dl242921qx1zfl1x491usx1shl1q692q562ldo291226pq24ee22321zrq1xge1v521stq1qie2qo52lqm29d7271v24qj22f7203v1xsj1vh71t5v1quj2r732m3k29pc27e0252o22rc20g01y4o1vtc1ti01r6o2rq22mgh2a1g27q425es233g20s41ygs1w5g1tu41ris2s902mtf2adl282925qx23fl21491ysx1whl1u691rux2srz2n6c2apq28ee263223rq21ge1z521wtq1uie1s722tax2nja2b1v28qj26f7243v21sj1zh71x5v1uuj1sj72ttw2o1w2be0292o26rc24g0224o1ztc1xi01v6o1svc2ucu2okr2bq429es273g24s422gs205g1xu41vis1t7g2uvt2p3m2c2929qx27fl254922sx20hl1y691vux1tjl2ver2pmh2cee2a3227rq25ge235220tq1yie1w721tvq2vxq2q5c2cqj2af7283v25sj23h7215v1yuj1wj71u7v2wgo2qo72d2o2arc28g0264o23tc21i01z6o1wvc1uk02wzn2r722des2b3g28s426gs245g21u41zis1x7g1uw42xil2rpx2dqx2bfl294926sx24hl22691zux1xjl1v892y1k2s8s2e322brq29ge275224tq22ie20721xvq1vke2yki2srn2ef72c3v29sj27h7255v22uj20j71y7v1vwj2z3h2tai2erc2cg02a4o27tc25i0236o20vc1yk01w8o2zmf2ttd2f3g2cs42ags285g25u423is217g1yw41wks305e2uc82ffl2d492asx28hl266923ux21jl1z891wwx30oc2uv32frq2dge2b5228tq26ie247221vq1zke1x92317b2vdy2g3v2dsj2bh7295v26uj24j7227v1zwj1xl731q92vwt2gg02e4o2btc29i0276o24vc22k0208o1xxc32982wfo2gs42egs2c5g29u427is257g22w420ks1y9g32s62wyj2h492esx2chl2a6927ux25jl238920wx1yll33b52xhe2hge2f522ctq2aie287225vq23ke21921yxq33u32y092hsj2fh72d5v2auj28j7267v23wj21l71z9v34d22yj42i4o2ftc2di02b6o28vc26k0248o21xc1zm034w02z1z2igs2g5g2du42bis297g26w424ks229g1zy435ez2zku2isx2ghl2e692bux29jl278924wx22ll20a935xx303p2j522gtq2eie2c7229vq27ke259222xq20me36gw30mk2jh72h5v2euj2cj72a7v27wj25l7239v20yj36zu315f2jtc2hi02f6o2cvc2ak0288o25xc23m021ao37it31oa2k5g2hu42fis2d7g2aw428ks269g23y421ms381r32752khl2i692fux2djl2b8928wx26ll24a921yx";
+var CM_TAXSTEP="aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc";
+var CM_TAX10M=[1507400,1431570,1200840,1170840,1140840,1110840,1080840,1050840,1020840,990840,960840];
+  var B36 = "0123456789abcdefghijklmnopqrstuvwxyz";
+  var STEPW = { a: 5, b: 10, c: 20 };
+  var TAXROWS = null;
+
+  function b36dec(s) {
+    var v = 0;
+    for (var i = 0; i < 4; i++) { v = v * 36 + B36.indexOf(s.charAt(i)); }
+    return v * 10;
+  }
+  function taxVal(row, fam) {
+    var base = row * 44 + (fam - 1) * 4;
+    return b36dec(CM_TAXRAW.substr(base, 4));
+  }
+  function taxRowOf(payThousand) {
+    var i = 0, lo = 770, n = CM_TAXSTEP.length;
+    while (i < n && lo + STEPW[CM_TAXSTEP.charAt(i)] <= payThousand) {
+      lo += STEPW[CM_TAXSTEP.charAt(i)];
+      i++;
+    }
+    return i;
+  }
+  function childCut(kids) {
+    if (!kids || kids < 1) return 0;
+    if (kids === 1) return 20830;
+    if (kids === 2) return 45830;
+    return 45830 + (kids - 2) * 33330;
+  }
+  /* 월 과세 급여(원) → 월 소득세(원). 표 범위 밖은 별표2 끝 산식. */
+  function incomeTax(monthlyTaxable, family, kids) {
+    if (!(monthlyTaxable > 0)) return 0;
+    var fam = Math.min(Math.max(family || 1, 1), 11);
+    if (monthlyTaxable >= 10000000) {
+      var b = CM_TAX10M[fam - 1];
+      if (monthlyTaxable === 10000000) return Math.max(0, b - childCut(kids));
+      var tip = 0;
+      if (monthlyTaxable <= 14000000) {
+        tip = Math.floor((monthlyTaxable - 10000000) * 0.98 * 0.35) + 25000;
+      } else if (monthlyTaxable <= 28000000) {
+        tip = 1397000 + Math.floor((monthlyTaxable - 14000000) * 0.98 * 0.38);
+      } else if (monthlyTaxable <= 30000000) {
+        tip = 6610600 + Math.floor((monthlyTaxable - 28000000) * 0.98 * 0.40);
+      } else if (monthlyTaxable <= 45000000) {
+        tip = 7394600 + Math.floor((monthlyTaxable - 30000000) * 0.40);
+      } else if (monthlyTaxable <= 87000000) {
+        tip = 13394600 + Math.floor((monthlyTaxable - 45000000) * 0.42);
+      } else {
+        tip = 31034600 + Math.floor((monthlyTaxable - 87000000) * 0.45);
+      }
+      return Math.max(0, Math.round((b + tip) - childCut(kids)));
+    }
+    var thousand = Math.floor(monthlyTaxable / 1000);
+    if (thousand < 770) return 0;
+    var row = taxRowOf(thousand);
+    return Math.max(0, taxVal(row, fam) - childCut(kids));
+  }
+
+  /* ══════════ 4대보험 ══════════ */
+  var PENSION_MIN = 410000, PENSION_MAX = 6590000;
+  function insurance(taxable, year) {
+    if (!(taxable > 0)) return { pension: 0, health: 0, ltc: 0, employ: 0, total: 0, ltcRate: 0, pensionBase: 0 };
+    var pRate = (year === 2027) ? 0.05 : 0.0475;
+    var ltcRate = (year === 2027) ? (0.9994 / 7.19) : (0.9448 / 7.19);
+    var pBase = Math.min(Math.max(taxable, PENSION_MIN), PENSION_MAX);
+    var pension = Math.floor(pBase * pRate / 10) * 10;
+    var health = Math.floor(taxable * 0.03595);
+    var ltc = Math.floor(health * ltcRate / 10) * 10;
+    var employ = Math.floor(taxable * 0.009 / 10) * 10;
+    return {
+      pension: pension, health: health, ltc: ltc, employ: employ,
+      total: pension + health + ltc + employ, ltcRate: ltcRate, pensionBase: pBase
+    };
+  }
+
+  function salaryCalc(o) {
+    var monthly = o.monthly || 0;
+    var nontax = Math.min(o.nontax || 0, monthly);
+    var taxable = Math.max(0, monthly - nontax);
+    var ins = insurance(taxable, o.year);
+    var tax = incomeTax(taxable, o.family, o.kids);
+    var local = Math.floor(tax * 0.1);
+    var deduct = ins.total + tax + local;
+    var net = monthly - deduct;
+    return {
+      monthly: monthly, nontax: nontax, taxable: taxable, ins: ins,
+      tax: tax, local: local, deduct: deduct, net: net,
+      annualNet: net * 12, annualDeduct: deduct * 12,
+      rate: monthly > 0 ? deduct / monthly : 0
+    };
+  }
+
+  /* ══════════ helpers ══════════ */
+  var $ = function (id) { return document.getElementById(id); };
+  var won = function (n) { return Math.round(n).toLocaleString("ko-KR"); };
+  var wonE = function (n) { return won(n) + "원"; };
+  var num = function (v) {
+    var s = String(v == null ? "" : v).replace(/[^\d.]/g, "");
+    var n = parseFloat(s);
+    return isFinite(n) ? n : 0;
+  };
+  var comma = function (v) {
+    var s = String(v == null ? "" : v).replace(/[^\d]/g, "");
+    if (!s) return "";
+    return Number(s).toLocaleString("ko-KR");
+  };
+  function bindComma(el, cb) {
+    if (!el) return;
+    el.addEventListener("input", function () {
+      var pos = el.value.length - el.selectionStart;
+      el.value = comma(el.value);
+      try { el.setSelectionRange(Math.max(0, el.value.length - pos), Math.max(0, el.value.length - pos)); } catch (e) {}
+      if (cb) cb();
+    });
+  }
+  function rowHTML(name, formula, amount, pill, cls) {
+    var p = "";
+    if (pill) p = '<span class="pill ' + pill.cls + '">' + pill.text + "</span>";
+    return '<div class="row' + (amount === 0 ? " zero" : "") + (cls ? " " + cls : "") + '">' +
+      '<div class="rmain"><span class="nm">' + name + p + "</span>" +
+      '<span class="fx">' + formula + "</span></div>" +
+      '<span class="am">' + won(amount) + "<em>원</em></span></div>";
+  }
+
+  var CURTAB = "salary";
+
+  /* ══════════ 탭 1: 실수령액 ══════════ */
+  var S = { mode: "annual", incl: false, year: 2026 };
+
+  function salaryInputs() {
+    var pay = num($("payInput").value);
+    var monthly;
+    if (S.mode === "annual") monthly = pay / (S.incl ? 13 : 12);
+    else monthly = pay;
+    return {
+      monthly: monthly,
+      nontax: num($("nontaxInput").value),
+      family: parseInt($("familySel").value, 10) || 1,
+      kids: parseInt($("childSel").value, 10) || 0,
+      year: S.year
+    };
+  }
+
+  function renderSalary() {
+    var o = salaryInputs();
+    var r = salaryCalc(o);
+
+    $("payLabel").textContent = S.mode === "annual" ? "연봉 (세전)" : "월급 (세전)";
+    $("payHint").textContent = S.mode === "annual"
+      ? (o.monthly > 0 ? "연봉 " + won(num($("payInput").value)) + "원 → 월 " + won(o.monthly) + "원" + (S.incl ? " (퇴직금 포함 ÷13)" : "") : "금액을 입력하세요")
+      : "월급 " + won(o.monthly) + "원 기준";
+
+    $("netVal").innerHTML = won(r.net) + "<small>원</small>";
+    $("netSub").textContent = "세전 월급 " + won(r.monthly) + "원 · 공제 합계 " + won(r.deduct) + "원";
+    $("tileAnnual").textContent = wonE(r.annualNet);
+    $("tileDeduct").textContent = wonE(r.annualDeduct);
+    $("tileRate").textContent = (r.rate * 100).toFixed(1) + "%";
+    $("resYearNote").textContent = S.year + "년 기준 · 부양가족 " + o.family + "명" + (o.kids > 0 ? " · 자녀 " + o.kids + "명" : "");
+
+    var html = "";
+    html += rowHTML("국민연금", "기준소득월액 " + won(r.ins.pensionBase) + "원 × " + (S.year === 2027 ? "5.0" : "4.75") + "%", r.ins.pension);
+    html += rowHTML("건강보험", "보수월액 " + won(r.taxable) + "원 × 3.595%", r.ins.health);
+    html += rowHTML("장기요양보험", "건강보험료 " + won(r.ins.health) + "원 × " + (r.ins.ltcRate * 100).toFixed(2) + "%", r.ins.ltc);
+    html += rowHTML("고용보험", "보수월액 " + won(r.taxable) + "원 × 0.9%", r.ins.employ);
+    html += rowHTML("소득세", "간이세액표 · 월 과세 " + won(r.taxable) + "원 · 가족 " + o.family + "명" + (o.kids ? " · 자녀 " + o.kids + "명" : ""), r.tax);
+    html += rowHTML("지방소득세", "소득세의 10%", r.local);
+    html += rowHTML("공제 합계", "4대보험 " + won(r.ins.total) + "원 + 세금 " + won(r.tax + r.local) + "원", r.deduct, null, "tot");
+    $("salaryRows").innerHTML = html;
+
+    /* 연도 비교 */
+    var r26 = salaryCalc({ monthly: o.monthly, nontax: o.nontax, family: o.family, kids: o.kids, year: 2026 });
+    var r27 = salaryCalc({ monthly: o.monthly, nontax: o.nontax, family: o.family, kids: o.kids, year: 2027 });
+    var diff = r27.net - r26.net;
+    $("yearCmp").innerHTML =
+      "<thead><tr><th>구분</th><th>2026년</th><th>2027년</th><th>차이</th></tr></thead><tbody>" +
+      "<tr><td>국민연금</td><td>" + won(r26.ins.pension) + "</td><td>" + won(r27.ins.pension) + "</td><td class='minus'>+" + won(r27.ins.pension - r26.ins.pension) + "</td></tr>" +
+      "<tr><td>장기요양보험</td><td>" + won(r26.ins.ltc) + "</td><td>" + won(r27.ins.ltc) + "</td><td class='minus'>+" + won(r27.ins.ltc - r26.ins.ltc) + "</td></tr>" +
+      "<tr><td>월 공제 합계</td><td>" + won(r26.deduct) + "</td><td>" + won(r27.deduct) + "</td><td class='minus'>+" + won(r27.deduct - r26.deduct) + "</td></tr>" +
+      "<tr class='hl'><td>월 실수령액</td><td>" + won(r26.net) + "</td><td>" + won(r27.net) + "</td><td class='" + (diff < 0 ? "minus" : "") + "'>" + (diff < 0 ? "" : "+") + won(diff) + "</td></tr>" +
+      "</tbody>";
+
+    /* 연봉 구간별 */
+    var list = [2400, 3000, 3600, 4200, 5000, 6000, 8000, 10000];
+    var tb = "<thead><tr><th>연봉</th><th>월 세전</th><th>2026 실수령</th><th>2027 실수령</th></tr></thead><tbody>";
+    for (var i = 0; i < list.length; i++) {
+      var m = list[i] * 10000 / 12;
+      var a = salaryCalc({ monthly: m, nontax: o.nontax, family: o.family, kids: o.kids, year: 2026 });
+      var b = salaryCalc({ monthly: m, nontax: o.nontax, family: o.family, kids: o.kids, year: 2027 });
+      var hl = Math.abs(m - o.monthly) < 100000 ? " class='hl'" : "";
+      tb += "<tr" + hl + "><td>" + won(list[i]) + "만</td><td>" + won(m) + "</td><td>" + won(a.net) + "</td><td>" + won(b.net) + "</td></tr>";
+    }
+    $("rangeTable").innerHTML = tb + "</tbody>";
+    $("rangeDesc").textContent = "위에서 고른 부양가족 " + o.family + "명·비과세 " + won(o.nontax) + "원 조건을 그대로 적용했습니다. 퇴직금 별도 기준.";
+
+    if (window.cmTrack) window.cmTrack("calc_run", { tool: "salary-severance", tab: "salary", year: S.year });
+  }
+
+  /* ══════════ 탭 2: 퇴직금 ══════════ */
+  function parseDate(v) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || "");
+    if (!m) return null;
+    var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function addMonths(d, n) {
+    var y = d.getUTCFullYear(), m = d.getUTCMonth() + n, day = d.getUTCDate();
+    var dd = new Date(Date.UTC(y, m, 1));
+    var last = new Date(Date.UTC(dd.getUTCFullYear(), dd.getUTCMonth() + 1, 0)).getUTCDate();
+    return new Date(Date.UTC(dd.getUTCFullYear(), dd.getUTCMonth(), Math.min(day, last)));
+  }
+  var DAY = 86400000;
+
+  function renderSeverance() {
+    var hire = parseDate($("hireDate").value);
+    var leave = parseDate($("leaveDate").value);
+    var pay3 = num($("threeMonthPay").value);
+    var bonus = num($("bonusYear").value);
+    var allow = num($("leaveAllow").value);
+
+    if (!hire || !leave || leave < hire) {
+      $("sevVal").innerHTML = "0<small>원</small>";
+      $("sevSub").textContent = "입사일과 퇴사일을 확인해 주세요.";
+      $("sevRows").innerHTML = "";
+      $("sevDays").textContent = "-";
+      $("sev3mDays").textContent = "-";
+      $("sevAvg").textContent = "-";
+      $("sevDetail").innerHTML = "";
+      $("sevShort").hidden = true;
+      return;
+    }
+
+    var days = Math.round((leave - hire) / DAY) + 1;
+    var start3 = new Date(addMonths(leave, -3).getTime() + DAY);
+    var days3 = Math.round((leave - start3) / DAY) + 1;
+    var bonusPart = bonus * 3 / 12;
+    var allowPart = allow * 3 / 12;
+    var total = pay3 + bonusPart + allowPart;
+    var avg = days3 > 0 ? total / days3 : 0;
+    var pay = avg * 30 * days / 365;
+    var eligible = days >= 365;
+
+    $("sevVal").innerHTML = won(pay) + "<small>원</small>";
+    $("sevSub").textContent = "1일 평균임금 " + won(avg) + "원 × 30일 × " + days + "일 ÷ 365";
+    $("sevDays").textContent = won(days) + "일";
+    $("sev3mDays").textContent = won(days3) + "일";
+    $("sevAvg").textContent = wonE(avg);
+    $("sevNote").textContent = "세전 · " + (eligible ? "1년 이상 근속" : "1년 미만");
+
+    var html = "";
+    html += rowHTML("퇴직 전 3개월 급여", "입력한 3개월 합계", pay3);
+    html += rowHTML("상여금 가산", "연간 " + won(bonus) + "원 × 3/12", bonusPart);
+    html += rowHTML("연차수당 가산", "연간 " + won(allow) + "원 × 3/12", allowPart);
+    html += rowHTML("평균임금 산정 대상", "합계 ÷ 3개월 " + won(days3) + "일 = 1일 " + won(avg) + "원", total);
+    html += rowHTML("예상 퇴직금", "1일 평균임금 × 30일 × (" + won(days) + "일 ÷ 365)", pay, eligible ? { text: "지급 대상", cls: "ok" } : { text: "1년 미만", cls: "off" }, "tot");
+    $("sevRows").innerHTML = html;
+    $("sevShort").hidden = eligible;
+
+    var det = "";
+    det += rowHTML("재직일수", $("hireDate").value.replace(/-/g, ".") + " ~ " + $("leaveDate").value.replace(/-/g, ".") + " (퇴사일 포함)", days);
+    det += rowHTML("3개월 기간", "퇴사일 직전 3개월", days3);
+    det += rowHTML("1일 평균임금", "(" + won(pay3) + " + " + won(bonusPart) + " + " + won(allowPart) + ") ÷ " + won(days3) + "일", avg);
+    det += rowHTML("퇴직금", "1일 평균임금 × 30 × " + won(days) + "/365", pay);
+    $("sevDetail").innerHTML = det;
+    if (window.cmTrack) window.cmTrack("calc_run", { tool: "salary-severance", tab: "severance" });
+  }
+
+  /* ══════════ 탭 3: 실업급여 ══════════ */
+  var U = { year: 2026 };
+
+  function benefitDays(months, age) {
+    var over50 = age >= 50;
+    if (months < 12) return 120;
+    if (months < 36) return over50 ? 180 : 150;
+    if (months < 60) return over50 ? 210 : 180;
+    if (months < 120) return over50 ? 240 : 210;
+    return over50 ? 270 : 240;
+  }
+  function bounds(year) {
+    if (year === 2027) return { low: 68480, high: null, highRef: 68100 };
+    return { low: 66048, high: 68100, highRef: 68100 };
+  }
+
+  function renderUnemp() {
+    var age = num($("ageInput").value);
+    var months = num($("insuredMonths").value);
+    var pay = num($("prevPay").value);
+    var b = bounds(U.year);
+
+    var baseDay = pay > 0 ? Math.floor(pay * 3 / 92) : 0;
+    var sixty = Math.floor(baseDay * 0.6);
+    var day, applied;
+    if (U.year === 2027) {
+      day = Math.max(b.low, sixty);
+      applied = sixty < b.low ? "하한" : "60%";
+    } else {
+      day = Math.min(Math.max(sixty, b.low), b.high);
+      applied = sixty < b.low ? "하한" : (sixty > b.high ? "상한" : "60%");
+    }
+    var days = benefitDays(months, age);
+
+    $("uVal").innerHTML = won(day) + "<small>원</small>";
+    $("uSub").textContent = "1일 평균임금 " + won(baseDay) + "원 × 60% = " + won(sixty) + "원 → " + applied + " 적용";
+    $("uDays").textContent = days + "일";
+    $("uMonth").textContent = wonE(day * 30);
+    $("uTotal").textContent = wonE(day * days);
+    $("uNote").textContent = U.year + "년 이직자 기준 · 1일 8시간 · " + (age >= 50 ? "50세 이상" : "50세 미만");
+
+    var html = "";
+    html += rowHTML("1일 평균임금", "퇴직 전 월급 " + won(pay) + "원 × 3 ÷ 92일", baseDay);
+    html += rowHTML("평균임금의 60%", won(baseDay) + "원 × 60%", sixty);
+    html += rowHTML("2026년 하한액" + (U.year === 2026 ? "" : " (참고)"), "최저임금 " + (U.year === 2027 ? "10,700" : "10,320") + "원 × 80% × 8시간", b.low);
+    html += rowHTML("상한액", U.year === 2027 ? "2027년 미확정 (2026년 68,100원)" : "임금일액 113,500원 × 60%", U.year === 2027 ? b.highRef : b.high);
+    html += rowHTML("1일 구직급여", "60%에 하한·상한을 적용한 금액", day, { text: applied + " 적용", cls: applied === "60%" ? "ok" : "warn" }, "tot");
+    $("uRows").innerHTML = html;
+    $("uCeilNote").hidden = (U.year !== 2027) || sixty <= b.low;
+
+    /* 소정급여일수 표 */
+    var bands = [
+      ["1년 미만", 0, 12, 6],
+      ["1년 이상 ~ 3년 미만", 12, 36, 24],
+      ["3년 이상 ~ 5년 미만", 36, 60, 48],
+      ["5년 이상 ~ 10년 미만", 60, 120, 84],
+      ["10년 이상", 120, 1e9, 180]
+    ];
+    var tb = "<thead><tr><th>고용보험 가입기간</th><th>50세 미만</th><th>50세 이상·장애인</th></tr></thead><tbody>";
+    for (var i = 0; i < bands.length; i++) {
+      var b0 = bands[i][1], b1 = bands[i][2], midM = bands[i][3];
+      var hl = (months >= b0 && months < b1) ? " class='hl'" : "";
+      tb += "<tr" + hl + "><td>" + bands[i][0] + "</td><td>" + benefitDays(midM, 30) + "일</td><td>" + benefitDays(midM, 55) + "일</td></tr>";
+    }
+    $("uDaysTable").innerHTML = tb + "</tbody>";
+    if (window.cmTrack) window.cmTrack("calc_run", { tool: "salary-severance", tab: "unemp", year: U.year });
+  }
+
+  /* ══════════ 탭 전환 ══════════ */
+  function setTab(tab) {
+    CURTAB = tab;
+    var btns = document.querySelectorAll('.tabs button[data-tab]');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute("aria-selected", btns[i].getAttribute("data-tab") === tab ? "true" : "false");
+    }
+    $("panel-salary").hidden = (tab !== "salary");
+    $("panel-severance").hidden = (tab !== "severance");
+    $("panel-unemp").hidden = (tab !== "unemp");
+    if (tab === "salary") renderSalary();
+    else if (tab === "severance") renderSeverance();
+    else renderUnemp();
+  }
+
+  /* ══════════ 이벤트 ══════════ */
+  document.addEventListener("DOMContentLoaded", function () {
+    var tabs = document.querySelectorAll('.tabs button[data-tab]');
+    for (var t = 0; t < tabs.length; t++) {
+      (function (btn) {
+        btn.addEventListener("click", function () { setTab(btn.getAttribute("data-tab")); });
+      })(tabs[t]);
+    }
+
+    /* 입력 기준 */
+    var modeBtns = document.querySelectorAll("#modeChips button");
+    for (var i = 0; i < modeBtns.length; i++) {
+      (function (b) {
+        b.addEventListener("click", function () {
+          S.mode = b.getAttribute("data-mode");
+          for (var k = 0; k < modeBtns.length; k++) modeBtns[k].setAttribute("aria-pressed", modeBtns[k] === b ? "true" : "false");
+          if (S.mode === "monthly") {
+            $("payInput").value = "3,000,000";
+            $("includeField").style.display = "none";
+          } else {
+            $("payInput").value = "36,000,000";
+            $("includeField").style.display = "";
+          }
+          renderSalary();
+        });
+      })(modeBtns[i]);
+    }
+
+    var inclBtns = document.querySelectorAll("#inclChips button");
+    for (var j = 0; j < inclBtns.length; j++) {
+      (function (b) {
+        b.addEventListener("click", function () {
+          S.incl = b.getAttribute("data-incl") === "1";
+          for (var k = 0; k < inclBtns.length; k++) inclBtns[k].setAttribute("aria-pressed", inclBtns[k] === b ? "true" : "false");
+          renderSalary();
+        });
+      })(inclBtns[j]);
+    }
+
+    var yBtns = document.querySelectorAll("#yearChips button");
+    for (var m = 0; m < yBtns.length; m++) {
+      (function (b) {
+        b.addEventListener("click", function () {
+          S.year = parseInt(b.getAttribute("data-year"), 10);
+          for (var k = 0; k < yBtns.length; k++) yBtns[k].setAttribute("aria-pressed", yBtns[k] === b ? "true" : "false");
+          renderSalary();
+        });
+      })(yBtns[m]);
+    }
+
+    bindComma($("payInput"), renderSalary);
+    bindComma($("nontaxInput"), renderSalary);
+    $("familySel").addEventListener("change", renderSalary);
+    $("childSel").addEventListener("change", renderSalary);
+
+    /* 퇴직금 */
+    bindComma($("threeMonthPay"), renderSeverance);
+    bindComma($("bonusYear"), renderSeverance);
+    bindComma($("leaveAllow"), renderSeverance);
+    $("hireDate").addEventListener("change", renderSeverance);
+    $("leaveDate").addEventListener("change", renderSeverance);
+    var sevBtns = document.querySelectorAll("[data-sev]");
+    for (var s = 0; s < sevBtns.length; s++) {
+      (function (b) {
+        b.addEventListener("click", function () {
+          $("threeMonthPay").value = comma(num(b.getAttribute("data-sev")) * 10000 * 3);
+          renderSeverance();
+        });
+      })(sevBtns[s]);
+    }
+
+    /* 실업급여 */
+    var uBtns = document.querySelectorAll("#uYearChips button");
+    for (var u = 0; u < uBtns.length; u++) {
+      (function (b) {
+        b.addEventListener("click", function () {
+          U.year = parseInt(b.getAttribute("data-uyear"), 10);
+          for (var k = 0; k < uBtns.length; k++) uBtns[k].setAttribute("aria-pressed", uBtns[k] === b ? "true" : "false");
+          renderUnemp();
+        });
+      })(uBtns[u]);
+    }
+    bindComma($("ageInput"), renderUnemp);
+    bindComma($("insuredMonths"), renderUnemp);
+    bindComma($("prevPay"), renderUnemp);
+    var ageBtns = document.querySelectorAll("[data-age]");
+    for (var a = 0; a < ageBtns.length; a++) {
+      (function (b) {
+        b.addEventListener("click", function () { $("ageInput").value = b.getAttribute("data-age"); renderUnemp(); });
+      })(ageBtns[a]);
+    }
+    var monBtns = document.querySelectorAll("[data-months]");
+    for (var n = 0; n < monBtns.length; n++) {
+      (function (b) {
+        b.addEventListener("click", function () { $("insuredMonths").value = b.getAttribute("data-months"); renderUnemp(); });
+      })(monBtns[n]);
+    }
+
+    /* 결과 복사 */
+    $("copySalary").addEventListener("click", function () {
+      var o = salaryInputs();
+      var r = salaryCalc(o);
+      var txt = "[치킨무야] " + S.year + "년 월 실수령액 " + won(r.net) + "원\n" +
+        "세전 월급 " + won(r.monthly) + "원 / 공제 " + won(r.deduct) + "원\n" +
+        "국민연금 " + won(r.ins.pension) + " · 건강보험 " + won(r.ins.health) + " · 장기요양 " + won(r.ins.ltc) + " · 고용보험 " + won(r.ins.employ) + "\n" +
+        "소득세 " + won(r.tax) + " · 지방소득세 " + won(r.local) + "\n" +
+        "연 실수령액 " + won(r.annualNet) + "원\nhttps://chickenmuya.github.io/salary-severance-calculator/";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(function () {
+          $("copySalary").querySelector("span").textContent = "복사됐어요";
+          setTimeout(function () { $("copySalary").querySelector("span").textContent = "결과 복사"; }, 1600);
+        });
+      }
+    });
+
+    renderSalary();
+    renderSeverance();
+    renderUnemp();
+  });
+})();
+</script>
+
+</body>
+</html>
